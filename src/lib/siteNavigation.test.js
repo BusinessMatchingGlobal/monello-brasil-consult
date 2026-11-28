@@ -4,7 +4,7 @@ import { SERVICE_GROUP_FAMILIES } from "./siteNavigation";
 import { familyPath } from "../data/serviceFamilyMetadata";
 
 describe("navigation destinations", () => {
-  test("FAQ is never in the header (the footer adds one localized link per shown language)", () => {
+  test("navigation groups do not duplicate the standalone FAQ link", () => {
     const faq = ["/domande-frequenti", "/frequently-asked-questions", "/pt/perguntas-frequentes"];
     for (const lang of ["en", "it", "pt"]) {
       expect(getSiteNavigation(lang).flatMap(group => group.children ?? [group]).some(link => faq.includes(link.href))).toBe(false);

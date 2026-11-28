@@ -8,6 +8,7 @@ import { useCanonical } from "@/lib/useCanonical";
 import { SITE_LANG_LABEL } from "@/lib/displayLang";
 import { pathForLang, availablePageLanguages, isExportServicesPath } from "@/lib/langPath";
 import { getSiteNavigation, type SiteLink, type SiteNavItem } from "@/lib/siteNavigation";
+import { FAQ_LABELS, FAQ_PATHS } from "@/lib/faqPages";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -44,6 +45,27 @@ function LangSwitcher() {
         </div>
       ))}
     </div>
+  );
+}
+
+function FaqNavigationLink({ variant, onNavigate }: { variant: "desktop" | "mobile"; onNavigate?: () => void }) {
+  const { siteLang } = useT();
+  const href = FAQ_PATHS[siteLang];
+  return (
+    <a
+      href={href}
+      aria-label={`F.A.Q. — ${FAQ_LABELS[siteLang]}`}
+      data-no-translate
+      onClick={() => {
+        trackLinkClick("F.A.Q.", href, variant === "desktop" ? "nav_desktop" : "nav_mobile");
+        onNavigate?.();
+      }}
+      className={variant === "desktop"
+        ? "text-sm text-foreground/75 hover:text-foreground transition-colors whitespace-nowrap"
+        : "text-base py-2"}
+    >
+      F.A.Q.
+    </a>
   );
 }
 
@@ -229,6 +251,7 @@ export function Nav() {
               </a>
             )
           )}
+          <FaqNavigationLink variant="desktop" />
           <LangSwitcher />
           <Button asChild size="sm" className="rounded-full">
             <a href={contactHref} onClick={() => trackLinkClick(t.nav.contact, contactHref, "cta")}>
@@ -293,6 +316,7 @@ export function Nav() {
                 </a>
               )
             )}
+            <FaqNavigationLink variant="mobile" onNavigate={() => setOpen(false)} />
             <div className="flex items-center justify-between pt-2 border-t border-border/60">
               <LangSwitcher />
               <Button asChild size="sm" className="rounded-full" onClick={() => setOpen(false)}>

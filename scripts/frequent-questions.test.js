@@ -48,6 +48,8 @@ for (const lang of LANGS) test(`FAQ ${lang} prerender has exact approved copy, c
   expect(doc.querySelector('meta[name="description"]')?.content).toBe(FREQUENT_QUESTIONS.subtitle);
   const alternates = Object.fromEntries([...doc.querySelectorAll('link[rel="alternate"][data-hreflang]')].map(l => [l.hreflang, l.href]));
   expect(alternates).toEqual({ en: "https://businessmatching.global/frequently-asked-questions", it: "https://businessmatching.global/domande-frequenti", "pt-BR": "https://businessmatching.global/pt/perguntas-frequentes", de: "https://businessmatching.global/de/haeufig-gestellte-fragen", es: "https://businessmatching.global/es/preguntas-frecuentes", fr: "https://businessmatching.global/fr/foire-aux-questions", "x-default": "https://businessmatching.global/frequently-asked-questions" });
+  const headerFaqLinks = [...doc.querySelectorAll("header a")].filter(a => Object.values(FAQ_PATHS).includes(a.getAttribute("href")));
+  expect(headerFaqLinks.map(a => [a.getAttribute("href"), a.textContent, a.getAttribute("aria-label")])).toEqual([[url, "F.A.Q.", `F.A.Q. — ${FAQ_LABELS[lang]}`]]);
   const faqLinks = [...doc.querySelectorAll("footer a")].filter(a => Object.values(FAQ_PATHS).includes(a.getAttribute("href")));
   expect(faqLinks.map(a => [a.getAttribute("href"), a.textContent])).toEqual([[url, FAQ_LABELS[lang]]]);
   expect(doc.title).toBe(`${FREQUENT_QUESTIONS.title} | Business Matching Global`);
