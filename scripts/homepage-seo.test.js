@@ -29,7 +29,7 @@ test("existing prerender produces all three complete localized homepages", async
       "Marktanalyse, Partnerprüfung und operative Unterstützung zwischen Europa und Brasilien. Von Belo Horizonte aus unterstützt BMG Unternehmen und Exportmanager.",
     ][i]);
     if (target.url === "/de") expect(doc.querySelector("main h1").textContent.replace(/\s+/g, " ").trim()).toBe("Ihr Projekt zwischen Europa und Brasilien. Wir begleiten Sie vor Ort.");
-    expect(doc.querySelectorAll('link[rel="alternate"][data-hreflang]').length).toBe([7, 7, 4, 7][i]);
+    expect(doc.querySelectorAll('link[rel="alternate"][data-hreflang]').length).toBe([8, 8, 4, 8][i]);
     expect(doc.getElementById("ld-faq-sitewide")).toBeNull();
     const schemas = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(el => JSON.parse(el.textContent));
     expect(schemas.some(s => s["@graph"]?.some(e => e["@type"] === "Organization"))).toBe(true);

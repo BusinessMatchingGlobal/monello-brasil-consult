@@ -8,6 +8,7 @@ export const FAQ_PATHS: Record<SiteLang, string> = {
   de: "/de/haeufig-gestellte-fragen",
   es: "/es/preguntas-frecuentes",
   fr: "/fr/foire-aux-questions",
+  hr: "/hr/cesto-postavljana-pitanja",
 };
 
 export const FAQ_LABELS: Record<SiteLang, string> = {
@@ -17,11 +18,12 @@ export const FAQ_LABELS: Record<SiteLang, string> = {
   de: "Häufig gestellte Fragen",
   es: "Preguntas frecuentes",
   fr: "Foire aux questions",
+  hr: "Često postavljana pitanja",
 };
 
-export const FAQ_HREFLANG: Record<SiteLang, string> = { en: "en", it: "it", pt: "pt-BR", de: "de", es: "es", fr: "fr" };
+export const FAQ_HREFLANG: Record<SiteLang, string> = { en: "en", it: "it", pt: "pt-BR", de: "de", es: "es", fr: "fr", hr: "hr-HR" };
 
-/** Site language of an FAQ URL, or null when the path is not one of the six FAQ pages. */
+/** Site language of an FAQ URL, or null when the path is not one of the FAQ pages. */
 export function faqLangForPath(pathname: string): SiteLang | null {
   const clean = (pathname || "/").replace(/\/+$/, "").toLowerCase();
   const hit = (Object.keys(FAQ_PATHS) as SiteLang[]).find(l => FAQ_PATHS[l] === clean);

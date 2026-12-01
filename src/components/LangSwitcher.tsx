@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useT } from "@/lib/i18n";
-import { SITE_LANG_LABEL } from "@/lib/displayLang";
+import { SITE_LANG_LABEL, SITE_LANG_NAME } from "@/lib/displayLang";
 import { availablePageLanguages } from "@/lib/langPath";
 
 /**
@@ -23,7 +23,8 @@ export function LangSwitcher({ to, className = "" }: { to?: string; className?: 
               setLang(l);
               if (to) navigate(to);
             }}
-            aria-label={SITE_LANG_LABEL[l]}
+            aria-label={SITE_LANG_NAME[l] ?? SITE_LANG_LABEL[l]}
+            title={SITE_LANG_NAME[l]}
             className={`px-1.5 py-1 transition-colors ${
               siteLang === l ? "text-foreground" : "text-muted-foreground hover:text-foreground"
             }`}

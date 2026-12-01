@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { AIRPORTS } from "@/lib/airports";
+import { useT } from "@/lib/i18n";
+import { airportDisplayLabel } from "@/lib/displayLabels";
 
 const AIRPORT_BY_CODE = new Map(AIRPORTS.map((a) => [a.code, a]));
 
@@ -32,18 +34,14 @@ export function AirportCombobox({
   searchLabel = "Cerca codice o città…",
   ariaLabel,
 }: Props) {
+  const { display } = useT();
   const [open, setOpen] = useState(false);
   const selected = useMemo(() => AIRPORTS.find((a) => a.code === value), [value]);
 
   const normalize = (s: string) =>
     s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-  const formatLabel = (a: typeof AIRPORTS[number]) => {
-    if (a.isCity) return `Aeroporti Area ${a.city}`;
-    if (a.city && a.uf) return `${a.city} (${a.uf}) — ${a.name}`;
-    if (a.city && a.country) return `${a.city} (${a.country}) — ${a.name}`;
-    return a.name;
-  };
+  const formatLabel = (a: typeof AIRPORTS[number]) => airportDisplayLabel(a, display);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -90,7 +88,7 @@ export function AirportCombobox({
                       })
                       .join(" ")
                   : "";
-                const itemValue = `${a.code} ${a.name} ${a.city ?? ""} ${a.uf ?? ""} ${a.country ?? ""} ${childrenInfo}`;
+                const itemValue = `${a.code} ${a.name} ${a.city ?? ""} ${a.uf ?? ""} ${a.country ?? ""} ${childrenInfo}${display === "hr" ? ` ${formatLabel(a)}` : ""}`;
                 const region = a.uf || a.country;
                 return (
                   <CommandItem
@@ -105,9 +103,9 @@ export function AirportCombobox({
                     <span className="font-semibold w-12 shrink-0">{a.code}</span>
                     {a.isCity ? (
                       <span className="truncate">
-                        <span className="font-medium">Aeroporti Area {a.city}</span>{" "}
+                        <span className="font-medium">{formatLabel(a)}</span>{" "}
                         <span className="text-[10px] uppercase tracking-wide bg-primary/10 text-primary rounded px-1 py-0.5 ml-1">
-                          Area
+                          {display === "hr" ? "Područje" : "Area"}
                         </span>{" "}
                         <span className="text-muted-foreground">({a.children?.join(", ")})</span>
                       </span>

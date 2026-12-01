@@ -53,3 +53,8 @@
 - [ ] Phase 3: check every remaining page (services, About, Ethics, Partner, situations, privacy, guides) for untranslated text
 - [ ] Phase 4: articles, FAQ, Ask BMG answers in DE/ES/FR, final leak check
 - [x] Supplied November 27 catalogue fills the previously missing Portuguese source entries for Brazil → Europe pages.
+
+# Croatian locale in the original project
+- [x] Merged the reviewed Croatian locale (3312 catalogue values, 22 FAQ) from the review project, with HR legal-link fallback to the English Iubenda documents and shared-page switching from Portuguese pages.
+- [ ] Croatian backend support awaits an authorized backend change: ask-bmg normalizes uiLanguage hr to en; newsletter and confirmation emails support only IT/EN/PT; the public MCP function does not list hr.
+- [ ] Croatian Iubenda documents and banner await hosted HR documents and their IDs from the owner.

@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { COUNTRIES } from "@/lib/countries";
+import { useT } from "@/lib/i18n";
+import { countryDisplayName, countrySearchValue, normalizeSearch } from "@/lib/displayLabels";
 
 type Props = {
   value: string;
@@ -34,6 +36,7 @@ export function CountryCombobox({
   allowClear = false,
   clearLabel = "— None —",
 }: Props) {
+  const { display } = useT();
   const [open, setOpen] = useState(false);
   const selected = useMemo(() => COUNTRIES.find((c) => c.code === value), [value]);
 
@@ -53,7 +56,7 @@ export function CountryCombobox({
             {selected ? (
               <span className="truncate">
                 <span className="font-semibold">{selected.code}</span>{" "}
-                <span className="text-muted-foreground">— {selected.name}</span>
+                <span className="text-muted-foreground">— {countryDisplayName(selected, display)}</span>
               </span>
             ) : (
               <span className="text-muted-foreground truncate">{placeholder}</span>
@@ -66,7 +69,9 @@ export function CountryCombobox({
         <Command
           filter={(itemValue, search) => {
             if (!search) return 1;
-            return itemValue.toLowerCase().includes(search.toLowerCase()) ? 1 : 0;
+            return (display === "hr"
+              ? normalizeSearch(itemValue).includes(normalizeSearch(search))
+              : itemValue.toLowerCase().includes(search.toLowerCase())) ? 1 : 0;
           }}
         >
           <CommandInput placeholder={searchLabel} />
@@ -86,7 +91,7 @@ export function CountryCombobox({
                 </CommandItem>
               )}
               {COUNTRIES.map((c) => {
-                const itemValue = `${c.code} ${c.name}`;
+                const itemValue = countrySearchValue(c, display);
                 return (
                   <CommandItem
                     key={c.code}
@@ -98,7 +103,7 @@ export function CountryCombobox({
                   >
                     <Check className={cn("mr-2 h-4 w-4", value === c.code ? "opacity-100" : "opacity-0")} />
                     <span className="font-semibold w-10">{c.code}</span>
-                    <span className="text-muted-foreground truncate">{c.name}</span>
+                    <span className="text-muted-foreground truncate">{countryDisplayName(c, display)}</span>
                   </CommandItem>
                 );
               })}

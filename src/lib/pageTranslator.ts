@@ -1,6 +1,7 @@
 import type { DisplayLang, DisplayRoute } from "./displayLang";
 import { displayPathFor, parseDisplayPath } from "./displayLang";
 import { portugueseToItalian } from "./displayAliases";
+import { croatianNavigationPath, croatianPreferredPath, crossEditionArticlePath } from "./croatianPaths";
 
 /**
  * Swaps rendered Italian/Portuguese text for the verified DE/ES/FR catalogue.
@@ -11,7 +12,7 @@ import { portugueseToItalian } from "./displayAliases";
 type Catalogue = Record<string, string>;
 type InlinePlan = {
   sourceParts: string[];
-  targets: Record<DisplayLang, string[]>;
+  targets: Partial<Record<DisplayLang, string[]>>;
 };
 
 let catalogue: Catalogue | null = null;
@@ -23,6 +24,7 @@ const loaders: Record<DisplayLang, () => Promise<{ default: Catalogue }>> = {
   de: () => import("@/data/displayTranslations/de.json"),
   es: () => import("@/data/displayTranslations/es.json"),
   fr: () => import("@/data/displayTranslations/fr.json"),
+  hr: () => import("@/data/displayTranslations/hr.json"),
 };
 
 export function sourceKey(text: string): string {
@@ -64,7 +66,7 @@ export async function loadCatalogue(pathname: string): Promise<boolean> {
     import("@/data/displayTranslations/revisions.json"),
     import("@/data/displayTranslations/inlineRevisions.json"),
   ]);
-  catalogue = { ...base.default, ...revisions.default[route.display] };
+  catalogue = { ...base.default, ...((revisions.default as Record<string, Catalogue>)[route.display] ?? {}) };
   inlinePlans = inline.default;
   return true;
 }
@@ -98,6 +100,7 @@ function placeVerifiedInline(el: Element, full: string): boolean {
   while ((node = walker.nextNode())) all.push(node as Text);
   const texts = all.filter(n => normalise(n.data));
   const target = plan.targets[route.display];
+  if (!target) return false;
   if (texts.length !== plan.sourceParts.length || texts.length !== target.length) return false;
   if (!texts.every((n, i) => normalise(n.data) === plan.sourceParts[i])) return false;
   all.filter(n => !normalise(n.data)).forEach(n => setText(n, ""));
@@ -188,6 +191,13 @@ export function translatorMisses(): string[] {
   return [...misses];
 }
 
+export { croatianNavigationPath, croatianPreferredPath };
+
+/** /hr/br/<article> or /pt/<article> on a /hr/br page → common /hr/<article group>. */
+export function crossEditionArticle(path: string, r: DisplayRoute | null = route): string | null {
+  return crossEditionArticlePath(path, r);
+}
+
 function rewriteHref(el: Element) {
   if (!route) return;
   const href = el.getAttribute("href");
@@ -196,7 +206,16 @@ function rewriteHref(el: Element) {
   if (!m || (!m[1] && !href.startsWith("http"))) return;
   const path = m[1] ?? "/";
   const suffix = m[2] ?? "";
+  const croatian = croatianNavigationPath(path, route);
+  if (croatian) {
+    if (croatian + suffix !== href) el.setAttribute("href", croatian + suffix);
+    // React Link retains its original target; corrected links must bypass it.
+    el.setAttribute("data-cross-edition", "");
+    return;
+  }
   let next: string | null = null;
+  const cross = crossEditionArticle(path);
+  if (cross) { if (cross + suffix !== href) el.setAttribute("href", cross + suffix); el.setAttribute("data-cross-edition", ""); return; }
   if (/^\/brasilexportacao\/?$/i.test(path)) next = displayPathFor(route.display, "pt", "/brasilexportacao");
   else if (/^\/it(\/|$)/.test(path) && route.contentLang === "it") next = displayPathFor(route.display, "it", path.slice(3) || "/");
   else if (/^\/pt(\/|$)/.test(path) && route.contentLang === "pt") next = displayPathFor(route.display, "pt", path.slice(3) || "/");
@@ -227,6 +246,8 @@ export function translateSubtree(root: Node) {
   while (node) {
     if (node.nodeType === 1) {
       const el = node as Element;
+      // Form fields keep typed text untouched, but their placeholder/label attributes are translated.
+      if (el.tagName.toUpperCase() === "TEXTAREA") translateAttributes(el);
       if (SKIP.has(el.tagName.toUpperCase()) || el.hasAttribute("data-no-translate")) { node = walker.nextSibling() ?? nextOutside(walker); continue; }
       elements.push(el);
       translateAttributes(el);
@@ -288,6 +309,13 @@ export function startPageTranslator(doc: Document = document) {
     }
     if (head) translateHead(doc);
   });
+  // Cross-edition links leave the router basename, so they need a full navigation.
+  doc.addEventListener("click", e => {
+    const a = (e.target as Element | null)?.closest?.("a[data-cross-edition]");
+    if (!a || e.defaultPrevented || (e as MouseEvent).button !== 0 || (e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey) return;
+    e.preventDefault(); e.stopPropagation();
+    window.location.assign(a.getAttribute("href") ?? "/");
+  }, true);
   observer.observe(doc.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...ATTRS, "href", "content", "value"] });
   return observer;
 }

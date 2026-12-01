@@ -94,7 +94,7 @@ function isValidEmail(value: string) {
 }
 
 export function NewsletterPopup({ open, onOpenChange, prefill, source = "Newsletter popup" }: NewsletterPopupProps) {
-  const { lang } = useT();
+  const { lang, siteLang } = useT();
   const c = copy[lang];
   const [firstName, setFirstName] = useState(prefill?.firstName ?? "");
   const [lastName, setLastName] = useState(prefill?.lastName ?? "");
@@ -186,6 +186,7 @@ export function NewsletterPopup({ open, onOpenChange, prefill, source = "Newslet
                 <Checkbox checked={consent} onCheckedChange={(value) => setConsent(value === true)} className="mt-0.5" />
                 <span>
                   {c.consent}
+                  {siteLang === "hr" && lang === "it" ? " " : null}
                   <Link to="/privacy" className="text-primary underline underline-offset-4">
                     {c.privacy}
                   </Link>

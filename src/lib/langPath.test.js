@@ -15,7 +15,7 @@ describe("language-exclusive pages", () => {
     expect(displayEuPath("fr", route)).toBe("/fr/foire-aux-questions");
     for (const lang of ["de", "es", "fr"]) expect(displayBrPath(lang, route)).toBeNull();
     expect(detectLangFromPath("/domande-frequenti")).toBe("it");
-    expect(availablePageLanguages("/domande-frequenti")).toEqual(["en", "it", "pt", "de", "es", "fr"]);
+    expect(availablePageLanguages("/domande-frequenti")).toEqual(["en", "it", "pt", "de", "es", "fr", "hr"]);
     expect(publicRoutes().filter(r => r.loc === "/domande-frequenti")).toHaveLength(0);
   });
 
@@ -25,8 +25,8 @@ describe("language-exclusive pages", () => {
     expect(routePath("en", route)).toBe("/before-entrusting-brazil");
     expect(routePath("it", route)).toBe("/it/before-entrusting-brazil");
     expect(routePath("pt", route)).toBeNull();
-    expect(availablePageLanguages("/before-entrusting-brazil")).toEqual(["en", "it", "de", "es", "fr"]);
-    expect(availablePageLanguages("/it/before-entrusting-brazil")).toEqual(["en", "it", "de", "es", "fr"]);
+    expect(availablePageLanguages("/before-entrusting-brazil")).toEqual(["en", "it", "de", "es", "fr", "hr"]);
+    expect(availablePageLanguages("/it/before-entrusting-brazil")).toEqual(["en", "it", "de", "es", "fr", "hr"]);
   });
 });
 
@@ -42,7 +42,7 @@ describe("DE/ES/FR addresses keep the commercial direction", () => {
   test("the export page has its own address in each new language", () => {
     expect(parseDisplayPath("/es/brasilexportacao")).toMatchObject({ variant: "export", contentLang: "pt", basename: "/es" });
     expect(displayPathFor("de", "pt", "/brasilexportacao")).toBe("/de/brasilexportacao");
-    expect(availablePageLanguages("/brasilexportacao")).toEqual(["pt", "de", "es", "fr"]);
+    expect(availablePageLanguages("/brasilexportacao")).toEqual(["pt", "de", "es", "fr", "hr"]);
   });
   test("existing languages are untouched", () => {
     expect(parseDisplayPath("/it/About_us")).toBeNull();

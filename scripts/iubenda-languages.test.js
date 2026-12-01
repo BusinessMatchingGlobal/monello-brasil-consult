@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { getFooterNavigation, legalLinks } from "../src/lib/siteNavigation.ts";
+import { LEGAL_DOCUMENTS, getFooterNavigation, legalLinks } from "../src/lib/siteNavigation.ts";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
@@ -31,6 +31,22 @@ describe("Iubenda language alignment", () => {
     for (const lang of ["en", "it", "pt"]) expect(iubenda(lang)).toEqual(Object.values(legalLinks(lang)));
   });
 
+  test("Croatian has no hosted documents: it links the English set and flags the destination language", () => {
+    expect(Object.keys(LEGAL_DOCUMENTS)).toEqual(["en", "it", "pt", "de", "es", "fr"]);
+    expect(legalLinks("hr")).toEqual(legalLinks("en"));
+    for (const content of ["it", "pt"]) {
+      const hosted = getFooterNavigation(content, "hr").flatMap(g => g.children ?? []).filter(l => l.href.includes("iubenda.com"));
+      expect(hosted.map(l => l.href)).toEqual(Object.values(legalLinks("en")));
+      expect(hosted.map(l => l.languageNote)).toEqual(["(na engleskom)", "(na engleskom)", "(na engleskom)"]);
+      // The note stays out of the label, which is the exact key of the catalogue translation.
+      const own = getFooterNavigation(content, content).flatMap(g => g.children ?? []).filter(l => l.href.includes("iubenda.com"));
+      expect(hosted.map(l => l.label)).toEqual(own.map(l => l.label));
+    }
+    for (const site of ["en", "it", "pt", "de", "es", "fr"]) {
+      expect(getFooterNavigation(site === "en" || site === "pt" ? site : "it", site).flatMap(g => g.children ?? []).some(l => l.languageNote)).toBe(false);
+    }
+  });
+
   test("the page language is set from the address before the single Iubenda snippet loads", () => {
     const setter = html.indexOf('<script id="bmg-html-lang">');
     const snippets = html.match(/embeds\.iubenda\.com\/widgets\//g) ?? [];
@@ -51,7 +67,8 @@ describe("Iubenda language alignment", () => {
       "/de": "de", "/de/br": "de", "/de/brasilexportacao": "de", "/de/haeufig-gestellte-fragen": "de",
       "/es/": "es", "/es/br/About_us": "es", "/es/preguntas-frecuentes": "es",
       "/fr": "fr", "/fr/br": "fr", "/fr/foire-aux-questions": "fr",
-      "/hr": "en",
+      "/hr": "en", "/hr/br": "en", "/hr/brasilexportacao": "en", "/hr/cesto-postavljana-pitanja": "en",
+      "/nl": "en",
     };
     for (const [path, lang] of Object.entries(cases)) expect(langFor(path)).toBe(lang);
   });

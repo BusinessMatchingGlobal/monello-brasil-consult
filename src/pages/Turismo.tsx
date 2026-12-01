@@ -1,4 +1,6 @@
-import { useEffect } from "react";
+import { useCanonical } from "@/lib/useCanonical";
+import { useT } from "@/lib/i18n";
+import { displayText } from "@/lib/displayLabels";
 import italcamLogo from "@/assets/italcam-associado-2026.png.asset.json";
 import italiabrasilLogo from "@/assets/italcam-minas-gerais.png.asset.json";
 import exportStrategistLogo from "@/assets/exportstrategist.png.asset.json";
@@ -9,24 +11,12 @@ const EMAIL = "info@businessmatching.global";
 const QUESTIONNAIRE_URL = "https://forms.gle/778CA7FrXVW8FHHP9";
 
 const Turismo = () => {
-  useEffect(() => {
-    document.title = "Minas Gerais e il retail italiano";
-
-    let robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
-    const created = !robots;
-    if (!robots) {
-      robots = document.createElement("meta");
-      robots.setAttribute("name", "robots");
-      document.head.appendChild(robots);
-    }
-    const previous = robots.getAttribute("content");
-    robots.setAttribute("content", "noindex, nofollow");
-
-    return () => {
-      if (created) robots?.remove();
-      else if (previous !== null) robots?.setAttribute("content", previous);
-    };
-  }, []);
+  const { display } = useT();
+  useCanonical("/turismo", {
+    title: displayText("Minas Gerais e il retail italiano", display),
+    description: displayText("Un'indagine tra le agenzie di viaggio che costruiscono viaggi su misura", display),
+    robots: "noindex, nofollow",
+  });
 
   const href =
     QUESTIONNAIRE_URL ||

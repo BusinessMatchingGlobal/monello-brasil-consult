@@ -3,8 +3,9 @@ import { createContext, useContext, useState, useEffect, ReactNode, createElemen
 export type { Lang } from "./lang";
 import type { Lang } from "./lang";
 import { detectLangFromPath, isExportServicesPath, rawPathForLang, stripLangPrefix } from "./langPath";
-import { currentDisplayRoute, displayPathFor, isDisplayLang, type DisplayLang, type SiteLang } from "./displayLang";
+import { DISPLAY_HTML_LANG, currentDisplayRoute, displayPathFor, isDisplayLang, type DisplayLang, type SiteLang } from "./displayLang";
 import { toItalianPath } from "./displayPaths";
+import { croatianPreferredPath } from "./croatianPaths";
 import { FAQ_PATHS, faqLangForPath } from "./faqPages";
 import { localizeFamilyPath } from "@/data/serviceFamilyMetadata";
 
@@ -626,7 +627,7 @@ export function LanguageProvider({ children, lang: langProp }: { children: React
     const pathname = window.location.pathname;
     const display = currentDisplayRoute();
     if (display) {
-      document.documentElement.lang = display.display;
+      document.documentElement.lang = DISPLAY_HTML_LANG[display.display];
       return;
     }
     const brazilianPortuguese = lang === "pt" && (/^\/pt\/?$/.test(pathname) || isExportServicesPath(pathname) || faqLangForPath(pathname) === "pt");
@@ -652,6 +653,8 @@ export function LanguageProvider({ children, lang: langProp }: { children: React
       const content: Lang = exportPage || current === "pt" ? "pt" : "it";
       const from = exportPage ? "/brasilexportacao" : current === "pt" ? rest : toItalianPath(rest);
       targetPath = displayPathFor(next, content, from);
+      // Shared pages and articles have one Croatian edition: never land on the /hr/br alias.
+      targetPath = croatianPreferredPath(targetPath) ?? targetPath;
     } else if (exportPage && next === "pt") {
       targetPath = "/brasilexportacao";
     } else {

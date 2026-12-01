@@ -7,8 +7,8 @@ import { FAQ_CONTENT } from "../src/data/faqContent";
 import { FAQ_LABELS, FAQ_PATHS } from "../src/lib/faqPages";
 import { renderTargets } from "./prerender-render";
 
-const HTML_LANG = { it: "it", en: "en", pt: "pt-BR", de: "de", es: "es", fr: "fr" };
-const LANGS = ["it", "en", "pt", "de", "es", "fr"];
+const HTML_LANG = { it: "it", en: "en", pt: "pt-BR", de: "de", es: "es", fr: "fr", hr: "hr" };
+const LANGS = ["it", "en", "pt", "de", "es", "fr", "hr"];
 
 for (const lang of LANGS) test(`FAQ ${lang} prerender has exact approved copy, closed accordions, one matching FAQPage and reciprocal hreflang`, async () => {
   const FREQUENT_QUESTIONS = FAQ_CONTENT[lang];
@@ -47,7 +47,7 @@ for (const lang of LANGS) test(`FAQ ${lang} prerender has exact approved copy, c
   expect(doc.querySelector('meta[property="og:url"]')?.content).toBe(canonical);
   expect(doc.querySelector('meta[name="description"]')?.content).toBe(FREQUENT_QUESTIONS.subtitle);
   const alternates = Object.fromEntries([...doc.querySelectorAll('link[rel="alternate"][data-hreflang]')].map(l => [l.hreflang, l.href]));
-  expect(alternates).toEqual({ en: "https://businessmatching.global/frequently-asked-questions", it: "https://businessmatching.global/domande-frequenti", "pt-BR": "https://businessmatching.global/pt/perguntas-frequentes", de: "https://businessmatching.global/de/haeufig-gestellte-fragen", es: "https://businessmatching.global/es/preguntas-frecuentes", fr: "https://businessmatching.global/fr/foire-aux-questions", "x-default": "https://businessmatching.global/frequently-asked-questions" });
+  expect(alternates).toEqual({ en: "https://businessmatching.global/frequently-asked-questions", it: "https://businessmatching.global/domande-frequenti", "pt-BR": "https://businessmatching.global/pt/perguntas-frequentes", de: "https://businessmatching.global/de/haeufig-gestellte-fragen", es: "https://businessmatching.global/es/preguntas-frecuentes", fr: "https://businessmatching.global/fr/foire-aux-questions", "hr-HR": "https://businessmatching.global/hr/cesto-postavljana-pitanja", "x-default": "https://businessmatching.global/frequently-asked-questions" });
   const headerFaqLinks = [...doc.querySelectorAll("header a")].filter(a => Object.values(FAQ_PATHS).includes(a.getAttribute("href")));
   expect(headerFaqLinks.map(a => [a.getAttribute("href"), a.textContent, a.getAttribute("aria-label")])).toEqual([[url, "F.A.Q.", `F.A.Q. — ${FAQ_LABELS[lang]}`]]);
   const faqLinks = [...doc.querySelectorAll("footer a")].filter(a => Object.values(FAQ_PATHS).includes(a.getAttribute("href")));
@@ -77,13 +77,13 @@ for (const lang of LANGS) test(`FAQ ${lang} prerender has exact approved copy, c
 }, 60000);
 
 test("FAQ content is the approved editorial files verbatim", () => {
-  const files = { en: "en", pt: "pt-BR", de: "de", es: "es", fr: "fr" };
+  const files = { en: "en", pt: "pt-BR", de: "de", es: "es", fr: "fr", hr: "hr" };
   for (const [lang, name] of Object.entries(files)) {
     expect(FAQ_CONTENT[lang]).toEqual(JSON.parse(fs.readFileSync(`editorial-review/faq/${name}.json`, "utf8")));
   }
 });
 
-test("FAQ sitemap cluster lists the six URLs with x-default English", async () => {
+test("FAQ sitemap cluster lists every language URL with x-default English", async () => {
   const { buildSitemap } = await import("./sitemap");
   const xml = buildSitemap();
   for (const url of Object.values(FAQ_PATHS)) expect(xml.split(`<loc>https://businessmatching.global${url}</loc>`).length - 1).toBe(1);

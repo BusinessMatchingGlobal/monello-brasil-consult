@@ -2,11 +2,17 @@ import { Link } from "react-router-dom";
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n";
-import { useCanonical } from "@/lib/useCanonical";
+import { SITE, useCanonical } from "@/lib/useCanonical";
 import { ShareBlock } from "@/components/ShareBlock";
 import { useEffect } from "react";
 
+export function guideSchemaIdentity(display?: string | null) {
+  const url = SITE + (display === "hr" ? "/hr" : "") + "/guides/doing-business-in-brazil";
+  return { inLanguage: display === "hr" ? "hr-HR" : "en", url, mainEntityOfPage: url };
+}
+
 export default function DoingBusinessGuide() {
+  const { display } = useT();
   useCanonical("/guides/doing-business-in-brazil", {
     title: "Doing Business in Brazil: A Practical Guide for European Companies | Business Matching Global",
     description: "A practical guide to doing business in Brazil for European companies: EU-Mercosur, Custo Brasil, import models, and market entry — plus a free ebook.",
@@ -34,9 +40,7 @@ export default function DoingBusinessGuide() {
       headline: "Doing Business in Brazil: A Practical Guide for European Companies",
       description:
         "A practical guide to doing business in Brazil for European companies: EU-Mercosur, Custo Brasil, import models, and market entry — plus a free ebook.",
-      inLanguage: "en",
-      mainEntityOfPage: "https://businessmatching.global/guides/doing-business-in-brazil",
-      url: "https://businessmatching.global/guides/doing-business-in-brazil",
+      ...guideSchemaIdentity(display),
       author: { "@type": "Organization", name: "Business Matching Global" },
       publisher: {
         "@type": "Organization",
@@ -50,7 +54,7 @@ export default function DoingBusinessGuide() {
       if (prevType !== null) ogType?.setAttribute("content", prevType);
       ld.remove();
     };
-  }, []);
+  }, [display]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">

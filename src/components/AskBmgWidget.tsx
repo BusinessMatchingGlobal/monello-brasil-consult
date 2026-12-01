@@ -4,6 +4,8 @@ import { useT } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { ServiceRequestDialog } from "@/components/ServiceRequestDialog";
 import { cn } from "@/lib/utils";
+import { lookup } from "@/lib/pageTranslator";
+import { assistantUiLanguage } from "@/lib/displayLang";
 
 type Source = { slug: string; title: string; url: string };
 type Turn = {
@@ -113,6 +115,7 @@ const copy = {
 type TopicCopy = (typeof copy)["en"];
 
 function TopicRequestForm({ c, question, lang }: { c: TopicCopy; question: string; lang: string }) {
+  const { display } = useT();
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
@@ -167,7 +170,7 @@ function TopicRequestForm({ c, question, lang }: { c: TopicCopy; question: strin
         />
         <span>
           {c.topicConsent} —{" "}
-          <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline">
+          <a href={display === "hr" ? "/hr/privacy" : "/privacy"} target="_blank" rel="noopener noreferrer" className="underline">
             {c.topicPrivacy}
           </a>
         </span>
@@ -185,7 +188,7 @@ function TopicRequestForm({ c, question, lang }: { c: TopicCopy; question: strin
 }
 
 export function AskBmgWidget() {
-  const { lang } = useT();
+  const { lang, display } = useT();
   const c = copy[lang] ?? copy.en;
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -213,7 +216,7 @@ export function AskBmgWidget() {
     setLoading(true);
     try {
       const { data, error: fnError } = await supabase.functions.invoke("ask-bmg", {
-        body: { question: q, uiLanguage: lang, history },
+        body: { question: q, uiLanguage: assistantUiLanguage(lang, display), history },
       });
       if (fnError) throw fnError;
       if (data?.error) {
@@ -290,7 +293,7 @@ export function AskBmgWidget() {
                   <button
                     key={s}
                     type="button"
-                    onClick={() => void ask(s)}
+                    onClick={() => void ask(display === "hr" ? lookup(s) ?? s : s)}
                     className="w-full text-left text-sm rounded-lg border border-border px-3 py-2 text-foreground hover:bg-muted transition-colors"
                   >
                     {s}

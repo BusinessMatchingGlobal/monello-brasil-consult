@@ -87,7 +87,7 @@ export function FooterInner({ tagline }: { tagline?: string } = {}) {
                 <Link key={link.href} to={link.href} className="text-muted-foreground hover:text-foreground transition-colors">{link.label}</Link>
               ) : (
                 <a key={link.href} href={link.href} data-no-translate={link.href === faqHref ? "" : undefined} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined} className="text-muted-foreground hover:text-foreground transition-colors">
-                  {link.label}{link.externalIcon && <ExternalLink className="inline-block ml-1 h-3.5 w-3.5" aria-hidden="true" />}
+                  {link.label}{link.languageNote && <>{" "}<span data-no-translate="" lang="hr" className="text-xs">{link.languageNote}</span></>}{link.externalIcon && <ExternalLink className="inline-block ml-1 h-3.5 w-3.5" aria-hidden="true" />}
                 </a>
               ))}
             </div>

@@ -107,6 +107,7 @@ function WebinarRedirect({ to }: { to: string }) {
 }
 
 import { faqLangForPath, faqRoutePath } from "./lib/faqPages";
+import { croatianPreferredPath } from "./lib/croatianPaths";
 
 const App = () => {
   useEffect(() => { initConsent(); initAutoTracking(); }, []);
@@ -118,6 +119,9 @@ const App = () => {
   const faqLang = faqLangForPath(pathname);
   const lang = exportServices || legacyExportServices ? "pt" : pathLang;
   const basename = italianFaq ? "/" : basenameForLang(pathLang);
+  // Stale Croatian aliases of shared pages (/hr/br/About_us, …) leave the router basename: full navigation.
+  const croatianPreferred = croatianPreferredPath(pathname);
+  if (croatianPreferred) return <WebinarRedirect to={croatianPreferred} />;
   return (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>

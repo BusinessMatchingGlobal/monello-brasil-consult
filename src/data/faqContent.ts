@@ -6,6 +6,7 @@ import pt from "../../editorial-review/faq/pt-BR.json";
 import de from "../../editorial-review/faq/de.json";
 import es from "../../editorial-review/faq/es.json";
 import fr from "../../editorial-review/faq/fr.json";
+import hr from "../../editorial-review/faq/hr.json";
 
 export type FaqContent = {
   title: string;
@@ -15,4 +16,4 @@ export type FaqContent = {
   closing: string;
 };
 
-export const FAQ_CONTENT: Record<SiteLang, FaqContent> = { it: FREQUENT_QUESTIONS, en, pt, de, es, fr };
+export const FAQ_CONTENT: Record<SiteLang, FaqContent> = { it: FREQUENT_QUESTIONS, en, pt, de, es, fr, hr };

@@ -30,6 +30,49 @@ test("source-language pages are not translated", async () => {
   expect(dom.window.document.querySelector("a").getAttribute("href")).toBe("/pt/privacy");
 });
 
+for (const tail of ["About_us", "Transfer_the_method", "ethics", "fly", "privacy", "sample-report", "news"]) {
+  test(`Croatian Brazil context shares /hr/${tail} and preserves query/hash`, async () => {
+    const dom = new JSDOM(`<body><a href="/hr/br/${tail}?review=1#section">Link</a></body>`);
+    await loadCatalogue("/hr/br/analysis");
+    translateSubtree(dom.window.document.body);
+    const link = dom.window.document.querySelector("a");
+    expect(link.getAttribute("href")).toBe(`/hr/${tail}?review=1#section`);
+    expect(link.hasAttribute("data-cross-edition")).toBe(true);
+  });
+}
+
+for (const [from, to] of [
+  ["/hr/services/is-brazil-worth-it", "/hr/servizi/il-brasile-conviene"],
+  ["/hr/services/prepare-your-entry", "/hr/servizi/preparare-ingresso"],
+  ["/hr/servicos/a-europa-vale-a-pena", "/hr/br/servicos/a-europa-vale-a-pena"],
+  ["/hr/servicos/preparar-a-entrada", "/hr/br/servicos/preparar-a-entrada"],
+]) {
+  test(`Croatian CTA ${from} retains its business direction`, async () => {
+    const dom = new JSDOM(`<body><a href="${from}?review=1#check-up">Link</a></body>`);
+    await loadCatalogue("/hr");
+    translateSubtree(dom.window.document.body);
+    expect(dom.window.document.querySelector("a").getAttribute("href")).toBe(`${to}?review=1#check-up`);
+  });
+}
+
+test("Croatian topic consent and genuine export services use separate editions", async () => {
+  const dom = new JSDOM('<body><a href="/privacy">Privacy</a><a href="/hr/br/servicos/verificar">Offer</a></body>');
+  await loadCatalogue("/hr/br/analysis");
+  translateSubtree(dom.window.document.body);
+  expect([...dom.window.document.querySelectorAll("a")].map(a => a.getAttribute("href"))).toEqual(["/hr/privacy", "/hr/br/servicos/verificar"]);
+});
+
+test("Croatian textarea translation preserves user-entered values", async () => {
+  const dom = new JSDOM('<body><textarea placeholder="Descrivi brevemente la tua esigenza">User text to keep</textarea></body>');
+  const textarea = dom.window.document.querySelector("textarea");
+  textarea.value = "User-entered Croatian text";
+  await loadCatalogue("/hr/fly");
+  translateSubtree(dom.window.document.body);
+  expect(textarea.value).toBe("User-entered Croatian text");
+  expect(textarea.textContent).toBe("User text to keep");
+  expect(textarea.placeholder).not.toBe("Descrivi brevemente la tua esigenza");
+});
+
 test("Pix 2024 spending is 346 million reais in Italian and every display language", async () => {
   const source = readFileSync(new URL("../pages/analysis/Pix.tsx", import.meta.url), "utf8");
   const match = source.match(/\{ p: "(Il metodo che nessuno finanzia\..*?)" \}/);

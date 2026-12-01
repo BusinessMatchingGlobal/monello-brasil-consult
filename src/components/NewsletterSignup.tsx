@@ -55,7 +55,7 @@ export const NEWSLETTER_COPY = {
 type Props = { source?: string };
 
 export function NewsletterSignup({ source = "Article footer newsletter" }: Props) {
-  const { lang } = useT();
+  const { lang, siteLang } = useT();
   const c = NEWSLETTER_COPY[lang];
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -143,6 +143,7 @@ export function NewsletterSignup({ source = "Article footer newsletter" }: Props
             />
             <span>
               {c.consent}
+              {siteLang === "hr" && lang === "it" ? " " : null}
               <Link to="/privacy" className="underline hover:text-background">{c.privacy}</Link>.
             </span>
           </label>

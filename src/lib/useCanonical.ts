@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import ogDefault from "@/assets/og-default.jpg.asset.json";
-import { getArticleByPath } from "@/lib/analysis";
+import { getArticleByPath, getGroupSlug } from "@/lib/analysis";
 import { useT } from "@/lib/i18n";
 import { HREFLANG, OG_LOCALE, pathForLang, rawPathForLang } from "@/lib/langPath";
 import { toItalianPath } from "@/lib/displayPaths";
@@ -22,6 +22,10 @@ export function isCalliphoraPath(path: string) {
 }
 export const DEFAULT_OG_IMAGE = SITE + ogDefault.url;
 
+export function articleLanguage(lang: "en" | "it" | "pt", display?: DisplayLang | null) {
+  return display === "hr" ? DISPLAY_HREFLANG.hr : lang === "it" ? "it-IT" : lang === "pt" ? "pt-BR" : "en";
+}
+
 
 type SEO = {
   title?: string;
@@ -34,6 +38,7 @@ type SEO = {
   noAlternates?: boolean;
   /** Complete hreflang cluster used as-is (pages whose slugs differ in every language). */
   exactAlternates?: Array<{ hreflang: string; href: string }>;
+  robots?: string;
 };
 
 
@@ -95,11 +100,28 @@ function setArticleJsonLd(data: Record<string, unknown> | null) {
   el.textContent = JSON.stringify(data);
 }
 
+export function croatianArticlePath(path: string): string | null {
+  const article = getArticleByPath(path) ?? getArticleByPath(path.replace(/_(?:it|br|en)$/i, ""));
+  return article ? "/" + getGroupSlug(article) : null;
+}
+
 function displayAlternates(content: "it" | "pt", path: string) {
-  return DISPLAY_LANGS.map((d: DisplayLang) => ({ hreflang: DISPLAY_HREFLANG[d], href: SITE + displayPathFor(d, content, path) }));
+  return DISPLAY_LANGS.map((d: DisplayLang) => ({ hreflang: DISPLAY_HREFLANG[d], href: SITE + displayPathFor(d, d === "hr" && croatianArticlePath(path) ? "it" : content, d === "hr" ? croatianArticlePath(path) ?? path : path) }));
+}
+
+/** These utility pages share the same subject across both source editions. */
+export function utilityAlternates(path: string) {
+  if (path !== "/turismo" && path !== "/newsletter/confirm") return null;
+  return [
+    ...(["en", "it", "pt"] as const).map(l => ({ hreflang: HREFLANG[l], href: SITE + rawPathForLang(l, path) })),
+    ...displayAlternates("it", path),
+    { hreflang: "x-default", href: SITE + path },
+  ];
 }
 
 export function canonicalUrl(path: string, base: string, localized: string, override?: string, display?: DisplayLang) {
+  const articlePath = display === "hr" ? croatianArticlePath(path) : null;
+  if (articlePath) return base + displayPathFor("hr", "it", articlePath);
   // The source export page's explicit Portuguese URL must not override a
   // translated display page's self-referential canonical.
   return display && path === "/brasilexportacao"
@@ -113,7 +135,9 @@ export function useCanonical(path: string, seo?: SEO) {
     const base = siteForPath(path);
     const localized = base === CALLIPHORA_SITE ? path : pathForLang(lang, path);
     const url = canonicalUrl(path, base, localized, seo?.url, display ?? undefined);
-    const article = getArticleByPath(path);
+    const article = getArticleByPath(display === "hr" ? croatianArticlePath(path) ?? path : path);
+    const previousRobots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]')?.getAttribute("content");
+    if (seo?.robots) upsertMeta('meta[name="robots"]', "name", "robots", seo.robots);
 
     // Favicon brand switch
     updateFavicon(path);
@@ -137,7 +161,7 @@ export function useCanonical(path: string, seo?: SEO) {
     const pageAlternates = seo?.alternates
       ? [...seo.alternates.filter(a => !(DISPLAY_LANGS as string[]).includes(a.hreflang)), ...(lang === "pt" ? [] : displayAlternates("it", toItalianPath(path)))]
       : null;
-    updateAlternates(base, seo?.noAlternates ? undefined : seo?.exactAlternates ?? brCluster ?? pageAlternates ?? autoAlternates);
+    updateAlternates(base, seo?.noAlternates ? undefined : seo?.exactAlternates ?? utilityAlternates(path) ?? brCluster ?? pageAlternates ?? autoAlternates);
 
     // Canonical
     let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
@@ -190,7 +214,7 @@ export function useCanonical(path: string, seo?: SEO) {
         image: [absImg],
         datePublished: article.date,
         dateModified: article.updated ?? article.date,
-        inLanguage: lang === "it" ? "it-IT" : lang === "pt" ? "pt-BR" : "en",
+        inLanguage: articleLanguage(lang, display),
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
         author: orgRef,
         publisher: orgRef,
@@ -200,9 +224,14 @@ export function useCanonical(path: string, seo?: SEO) {
     }
 
     return () => {
+      if (seo?.robots) {
+        const robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+        if (previousRobots == null) robots?.remove();
+        else robots?.setAttribute("content", previousRobots);
+      }
       updateAlternates(base);
       setArticleJsonLd(null);
     };
-  }, [path, lang, display, seo?.title, seo?.description, seo?.image, seo?.type, seo?.url, seo?.alternates, seo?.noAlternates, seo?.exactAlternates]);
+  }, [path, lang, display, seo?.title, seo?.description, seo?.image, seo?.type, seo?.url, seo?.alternates, seo?.noAlternates, seo?.exactAlternates, seo?.robots]);
 }
 

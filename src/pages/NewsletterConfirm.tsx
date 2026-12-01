@@ -4,6 +4,8 @@ import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { useT, type Lang } from "@/lib/i18n";
+import { useCanonical } from "@/lib/useCanonical";
+import { displayText } from "@/lib/displayLabels";
 
 const copy: Record<Lang, {
   loading: string;
@@ -58,7 +60,7 @@ const copy: Record<Lang, {
 type State = "loading" | "success" | "already" | "invalid" | "error";
 
 export default function NewsletterConfirm() {
-  const { lang } = useT();
+  const { lang, display } = useT();
   const c = copy[lang];
   const [params] = useSearchParams();
   const [state, setState] = useState<State>("loading");
@@ -100,6 +102,12 @@ export default function NewsletterConfirm() {
     state === "already" ? c.alreadyBody :
     state === "invalid" ? c.invalidBody :
     state === "error" ? c.errorBody : "";
+
+  useCanonical("/newsletter/confirm", {
+    title: displayText(title, display),
+    description: displayText(body || c.loading, display),
+    robots: "noindex, follow",
+  });
 
   return (
     <main className="min-h-[70vh] flex items-center justify-center px-6 py-16 bg-background">

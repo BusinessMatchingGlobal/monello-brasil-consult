@@ -33,6 +33,7 @@ import { cn } from "@/lib/utils";
 import rneExample from "@/assets/rne-example.png.asset.json";
 import { LangSwitcher } from "@/components/LangSwitcher";
 import { UILangSwitcher } from "@/components/UILangSwitcher";
+import { defaultPhonePrefix, prefixAfterLocaleChange } from "@/lib/flightPrefixes";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
 export const CALLIPHORA_LOGO =
@@ -66,8 +67,9 @@ const PREFIX_DEFS: Array<{ value: string; it: string; en: string; pt: string; es
   { value: "+86", it: "Cina", en: "China", pt: "China", es: "China" },
 ];
 
-function prefixesFor(lang: UILang) {
-  return PREFIX_DEFS.map((p) => ({ value: p.value, label: `${p.value} ${p[lang]}` }));
+export function prefixesFor(lang: UILang, display?: string | null) {
+  const prefixes = PREFIX_DEFS.map((p) => ({ value: p.value, label: `${p.value} ${p[lang]}` }));
+  return display === "hr" ? [...prefixes, { value: "+385", label: "+385 Hrvatska" }] : prefixes;
 }
 
 const numberSchema = z.string().trim().min(5).max(20);
@@ -1132,7 +1134,7 @@ export default function Fly({
   forceLang,
   brand = "bmg",
 }: { forceLang?: UILang; brand?: "bmg" | "calliphora" } = {}) {
-  const { lang: siteLang } = useT();
+  const { lang: siteLang, display } = useT();
   const isCalliphora = brand === "calliphora";
   const [searchParams] = useSearchParams();
   const qp = searchParams.get("lang");
@@ -1151,17 +1153,19 @@ export default function Fly({
 
   const [organization, setOrganization] = useState("");
   const [email, setEmail] = useState("");
-  const prefixes = prefixesFor(lang);
-  const defaultPrefix = lang === "pt" ? "+55" : lang === "es" ? "+54" : "+39";
+  const prefixes = prefixesFor(lang, display);
+  const defaultPrefix = defaultPhonePrefix(lang, display);
   const [phonePrefix, setPhonePrefix] = useState(defaultPrefix);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [whatsappPrefix, setWhatsappPrefix] = useState(defaultPrefix);
   const [whatsappNumber, setWhatsappNumber] = useState("");
   const [sameWhatsapp, setSameWhatsapp] = useState(true);
-  // Keep the dial-code default aligned with the page language (+55 on PT).
+  const phonePrefixEdited = useRef(false);
+  const whatsappPrefixEdited = useRef(false);
+  // Apply locale defaults only while the visitor has not edited the field.
   useEffect(() => {
-    setPhonePrefix((prev) => (phoneNumber ? prev : defaultPrefix));
-    setWhatsappPrefix((prev) => (whatsappNumber ? prev : defaultPrefix));
+    setPhonePrefix((prev) => prefixAfterLocaleChange(prev, defaultPrefix, phonePrefixEdited.current || Boolean(phoneNumber)));
+    setWhatsappPrefix((prev) => prefixAfterLocaleChange(prev, defaultPrefix, whatsappPrefixEdited.current || Boolean(whatsappNumber)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [defaultPrefix]);
   const [consent, setConsent] = useState(false);
@@ -1536,7 +1540,7 @@ export default function Fly({
                 <Label>{c.phone} *</Label>
                 <div className="flex gap-3">
                   <div className="w-[140px] shrink-0">
-                    <Select value={phonePrefix} onValueChange={setPhonePrefix}>
+                    <Select value={phonePrefix} onValueChange={(value) => { phonePrefixEdited.current = true; setPhonePrefix(value); }}>
                       <SelectTrigger aria-label={c.prefix}>
                         <SelectValue />
                       </SelectTrigger>
@@ -1574,7 +1578,7 @@ export default function Fly({
                 <Label>{c.whatsapp} *</Label>
                 <div className="flex gap-3">
                   <div className="w-[140px] shrink-0">
-                    <Select value={whatsappPrefix} onValueChange={setWhatsappPrefix}>
+                    <Select value={whatsappPrefix} onValueChange={(value) => { whatsappPrefixEdited.current = true; setWhatsappPrefix(value); }}>
                       <SelectTrigger aria-label={c.prefix}>
                         <SelectValue />
                       </SelectTrigger>
@@ -1606,7 +1610,7 @@ export default function Fly({
               <label className="flex items-start gap-3 text-sm text-muted-foreground pt-1">
                 <Checkbox checked={consent} onCheckedChange={(v) => setConsent(v === true)} className="mt-0.5" />
                 <span>
-                  {c.consentLabel}
+                  {c.consentLabel}{" "}
                   <Link to="/privacy" className="text-primary underline">
                     {c.consentLink}
                   </Link>{" "}

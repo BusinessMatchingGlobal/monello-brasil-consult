@@ -8,7 +8,7 @@ import { STARTING_POINT, hasSituations, situationContent } from "@/data/situatio
 export const SERVICE_ANCHORS = ["get-an-answer", "verify", "assess", "find", "make-contact", "enter", "stay", "training"] as const;
 export const SERVICE_GROUP_FAMILIES: ServiceFamilyKey[] = ["decide", "verify", "prepare", "find", "find", "prepare", "stay", "training"];
 
-export type SiteLink = { href: string; label: string; internal?: boolean; external?: boolean; externalIcon?: boolean };
+export type SiteLink = { href: string; label: string; internal?: boolean; external?: boolean; externalIcon?: boolean; /** Shown beside the link, untranslated, when its destination is in another language. */ languageNote?: string };
 export type SiteNavItem = SiteLink & { children?: SiteLink[] };
 
 const labels = {
@@ -50,8 +50,15 @@ export function getSiteNavigation(lang: Lang): SiteNavItem[] {
   ];
 }
 
+/** Languages with their own hosted Iubenda documents. */
+export type LegalDocumentLang = Exclude<SiteLang, "hr">;
+/** Languages without hosted documents link another language's set, and say so beside the link. */
+export const LEGAL_FALLBACK: Partial<Record<SiteLang, { documents: LegalDocumentLang; note: string }>> = {
+  hr: { documents: "en", note: "(na engleskom)" },
+};
+
 /** Iubenda documents of site 4610183, one set per published language (IDs and term paths as issued by Iubenda). */
-export const LEGAL_DOCUMENTS: Record<SiteLang, { id: string; terms: string }> = {
+export const LEGAL_DOCUMENTS: Record<LegalDocumentLang, { id: string; terms: string }> = {
   en: { id: "22477622", terms: "terms-and-conditions" },
   it: { id: "32646575", terms: "termini-e-condizioni" },
   pt: { id: "16979386", terms: "termos-e-condicoes" },
@@ -61,7 +68,7 @@ export const LEGAL_DOCUMENTS: Record<SiteLang, { id: string; terms: string }> = 
 };
 
 export function legalLinks(siteLang: SiteLang) {
-  const { id, terms } = LEGAL_DOCUMENTS[siteLang];
+  const { id, terms } = LEGAL_DOCUMENTS[LEGAL_FALLBACK[siteLang]?.documents ?? (siteLang as LegalDocumentLang)];
   const privacy = `https://www.iubenda.com/privacy-policy/${id}`;
   return { privacy, cookies: `${privacy}/cookie-policy`, terms: `https://www.iubenda.com/${terms}/${id}` };
 }
@@ -71,6 +78,8 @@ export function getFooterNavigation(lang: Lang, siteLang: SiteLang = lang): Site
   const c = labels[lang];
   const nav = getSiteNavigation(lang);
   const legal = legalLinks(siteLang);
+  const note = LEGAL_FALLBACK[siteLang]?.note;
+  const hosted = (href: string, label: string): SiteLink => (note ? { href, label, languageNote: note } : { href, label });
   return [
     nav[0],
     { href: "__services__", label: c.services, children: [
@@ -80,6 +89,6 @@ export function getFooterNavigation(lang: Lang, siteLang: SiteLang = lang): Site
     ] },
     nav[2],
     nav[3],
-    { href: "__company__", label: c.company, children: [byHref(nav, "/About_us"), byHref(nav, "/Partner_Program"), { href: "#contact", label: c.contact }, internal("/BT", c.travel), internal("/privacy", c.privacy), { href: legal.privacy, label: c.policy }, { href: legal.cookies, label: c.cookies }, { href: legal.terms, label: c.terms }] },
+    { href: "__company__", label: c.company, children: [byHref(nav, "/About_us"), byHref(nav, "/Partner_Program"), { href: "#contact", label: c.contact }, internal("/BT", c.travel), internal("/privacy", c.privacy), hosted(legal.privacy, c.policy), hosted(legal.cookies, c.cookies), hosted(legal.terms, c.terms)] },
   ];
 }

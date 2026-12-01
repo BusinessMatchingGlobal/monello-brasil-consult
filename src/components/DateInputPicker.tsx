@@ -6,6 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { hr } from "date-fns/locale";
+import { useT } from "@/lib/i18n";
 
 type Props = {
   value: Date | undefined;
@@ -29,6 +31,7 @@ export function DateInputPicker({
   minDate,
   maxDate,
 }: Props) {
+  const { display } = useT();
   const [text, setText] = useState<string>(value ? format(value, "dd/MM/yyyy") : "");
   const [open, setOpen] = useState(false);
 
@@ -126,6 +129,15 @@ export function DateInputPicker({
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0 pointer-events-auto" align="end">
           <Calendar
+            locale={display === "hr" ? hr : undefined}
+            labels={display === "hr" ? { labelMonthDropdown: () => "Mjesec", labelYearDropdown: () => "Godina" } : undefined}
+            classNames={display === "hr" ? {
+              vhidden: "sr-only",
+              caption_dropdowns: "flex items-center justify-center gap-2 mx-8",
+              dropdown_month: "[&>div]:hidden",
+              dropdown_year: "[&>div]:hidden",
+              dropdown: "bg-background text-foreground border border-border rounded px-1 py-1 text-sm",
+            } : undefined}
             mode="single"
             selected={value}
             onSelect={(d) => {

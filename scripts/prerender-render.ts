@@ -63,7 +63,6 @@ export async function renderTargets(targets: RenderTarget[], outDir = path.resol
         dom.reconfigure({ url: "https://businessmatching.global" + target.url });
         const root = dom.window.document.getElementById("root");
         if (!root) throw new Error("Prerender template has no root container");
-        root.innerHTML = "";
         const result = await mod.renderPage();
         const html = composeHtml(template, result, JSDOM);
         fs.mkdirSync(path.dirname(target.file), { recursive: true });

@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { trackContactForm } from "@/lib/analytics";
 import { pathForLang } from "@/lib/langPath";
+import { lookup } from "@/lib/pageTranslator";
 
 const EMAIL = "info@businessmatching.global";
 
@@ -18,7 +19,7 @@ export function SiteContactForm({ subject: subjectProp, copy }: {
   subject?: string;
   copy?: { title: string; intro: string; confidentiality: string };
 } = {}) {
-  const { t, lang } = useT();
+  const { t, lang, display } = useT();
   const [submitting, setSubmitting] = useState(false);
   const { pathname } = useLocation();
   const page = pathForLang(lang, pathname);
@@ -161,7 +162,7 @@ export function SiteContactForm({ subject: subjectProp, copy }: {
                 id="message"
                 name="message"
                 required
-                defaultValue={subject ? `${subject}\n\n` : undefined}
+                defaultValue={subject ? `${display === "hr" ? lookup(subject) ?? subject : subject}\n\n` : undefined}
                 rows={5}
                 maxLength={2000}
                 className="mt-2 bg-background/[0.04] border-background/15 text-background placeholder:text-background/30 focus-visible:ring-primary resize-none"
