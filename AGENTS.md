@@ -35,3 +35,4 @@
 - Croatian path rules live in the pure src/lib/croatianPaths module, shared by the language switch, the App-level stale-alias redirect and the DOM link rewriter, so /hr/br never serves a shared page or article and i18n stays free of a translator import cycle.
 - Languages without hosted Iubenda documents declare an explicit fallback set in LEGAL_FALLBACK (Croatian → English) and the footer shows the destination language in a separate data-no-translate span, so labels stay exact catalogue keys and readers are not misled.
 - The prerender loop must not clear #root before renderPage: renderPage unmounts and replaces the container itself, and pre-clearing causes React DOM-removal errors.
+- Croatian airport-country labels come from one pure helper in displayLabels (catalogue alias first, then standard region names, then the catalogue fallback), used by both the selected label and the option list; UF codes and source form values are never translated.
