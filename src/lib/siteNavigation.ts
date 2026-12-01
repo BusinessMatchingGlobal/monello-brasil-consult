@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/lang";
+import type { SiteLang } from "./displayLang";
 import { EXPORT_SERVICES_PUBLIC_URL } from "./langPath";
 import { getServicesCatalog } from "@/data/servicesCatalog";
 import { familyPath, type ServiceFamilyKey } from "@/data/serviceFamilyMetadata";
@@ -49,12 +50,27 @@ export function getSiteNavigation(lang: Lang): SiteNavItem[] {
   ];
 }
 
-export function getFooterNavigation(lang: Lang): SiteNavItem[] {
+/** Iubenda documents of site 4610183, one set per published language (IDs and term paths as issued by Iubenda). */
+export const LEGAL_DOCUMENTS: Record<SiteLang, { id: string; terms: string }> = {
+  en: { id: "22477622", terms: "terms-and-conditions" },
+  it: { id: "32646575", terms: "termini-e-condizioni" },
+  pt: { id: "16979386", terms: "termos-e-condicoes" },
+  de: { id: "12628537", terms: "nutzungsbedingungen" },
+  es: { id: "60387317", terms: "condiciones-de-uso" },
+  fr: { id: "90988126", terms: "conditions-generales" },
+};
+
+export function legalLinks(siteLang: SiteLang) {
+  const { id, terms } = LEGAL_DOCUMENTS[siteLang];
+  const privacy = `https://www.iubenda.com/privacy-policy/${id}`;
+  return { privacy, cookies: `${privacy}/cookie-policy`, terms: `https://www.iubenda.com/${terms}/${id}` };
+}
+
+/** `siteLang` is the language the visitor sees: DE/ES/FR reuse IT/PT navigation but link their own legal documents. */
+export function getFooterNavigation(lang: Lang, siteLang: SiteLang = lang): SiteNavItem[] {
   const c = labels[lang];
   const nav = getSiteNavigation(lang);
-  const policyId = { en: "22477622", it: "32646575", pt: "16979386" }[lang];
-  const policy = `https://www.iubenda.com/privacy-policy/${policyId}`;
-  const terms = lang === "it" ? "termini-e-condizioni" : lang === "pt" ? "termos-e-condicoes" : "terms-and-conditions";
+  const legal = legalLinks(siteLang);
   return [
     nav[0],
     { href: "__services__", label: c.services, children: [
@@ -64,6 +80,6 @@ export function getFooterNavigation(lang: Lang): SiteNavItem[] {
     ] },
     nav[2],
     nav[3],
-    { href: "__company__", label: c.company, children: [byHref(nav, "/About_us"), byHref(nav, "/Partner_Program"), { href: "#contact", label: c.contact }, internal("/BT", c.travel), internal("/privacy", c.privacy), { href: policy, label: c.policy }, { href: `${policy}/cookie-policy`, label: c.cookies }, { href: `https://www.iubenda.com/${terms}/${policyId}`, label: c.terms }] },
+    { href: "__company__", label: c.company, children: [byHref(nav, "/About_us"), byHref(nav, "/Partner_Program"), { href: "#contact", label: c.contact }, internal("/BT", c.travel), internal("/privacy", c.privacy), { href: legal.privacy, label: c.policy }, { href: legal.cookies, label: c.cookies }, { href: legal.terms, label: c.terms }] },
   ];
 }

@@ -65,7 +65,7 @@ export function FooterInner({ tagline }: { tagline?: string } = {}) {
   const { t, lang, siteLang } = useT();
   const faqHref = FAQ_PATHS[siteLang];
   // One FAQ link per footer, in the language actually shown (DE/ES/FR on IT or /br layouts included).
-  const navigation = getFooterNavigation(lang).map(group => group.href === "__resources__"
+  const navigation = getFooterNavigation(lang, siteLang).map(group => group.href === "__resources__"
     ? { ...group, children: [...(group.children ?? []), { href: faqHref, label: FAQ_LABELS[siteLang] }] }
     : group);
   return (
