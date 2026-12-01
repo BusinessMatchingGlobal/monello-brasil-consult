@@ -80,8 +80,20 @@ function setText(node: Text, value: string) {
   lastSet.set(node, value);
 }
 
+/**
+ * DOM that Iubenda inserts and owns (cookie banner, overlay, preferences panel, floating buttons).
+ * The app's own legal links are not listed: they only point at iubenda.com and stay translatable.
+ */
+export const IUBENDA_OWNED_ROOTS = "#iubenda-cs-banner, #iubenda-cs-overlay, .iubenda-cs-container, #iubenda-iframe, .iubenda-tp-btn, .iubenda-tp-alert-btn, .iubenda-uspr-btn";
+
+/** Croatian has no Iubenda edition, so the vendor's own wording, attributes and links are left exactly as served. */
+const vendorOwned = (el: Element | null | undefined) => route?.display === "hr" && Boolean(el?.closest?.(IUBENDA_OWNED_ROOTS));
+
 /** Approved FAQ copy is published per language and must never be re-translated. */
-const blocked = (node: Node | null) => Boolean((node?.nodeType === 1 ? node as Element : node?.parentElement)?.closest?.("[data-no-translate]"));
+const blocked = (node: Node | null) => {
+  const el = node?.nodeType === 1 ? node as Element : node?.parentElement;
+  return Boolean(el?.closest?.("[data-no-translate]")) || vendorOwned(el);
+};
 
 function translateTextNode(node: Text) {
   if (blocked(node)) return;
@@ -248,7 +260,7 @@ export function translateSubtree(root: Node) {
       const el = node as Element;
       // Form fields keep typed text untouched, but their placeholder/label attributes are translated.
       if (el.tagName.toUpperCase() === "TEXTAREA") translateAttributes(el);
-      if (SKIP.has(el.tagName.toUpperCase()) || el.hasAttribute("data-no-translate")) { node = walker.nextSibling() ?? nextOutside(walker); continue; }
+      if (SKIP.has(el.tagName.toUpperCase()) || el.hasAttribute("data-no-translate") || (route?.display === "hr" && el.matches(IUBENDA_OWNED_ROOTS))) { node = walker.nextSibling() ?? nextOutside(walker); continue; }
       elements.push(el);
       translateAttributes(el);
     } else if (node.nodeType === 3) texts.push(node as Text);
