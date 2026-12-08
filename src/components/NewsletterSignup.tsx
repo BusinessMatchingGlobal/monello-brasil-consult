@@ -1,3 +1,4 @@
+import { isFullEdition } from "@/lib/displayLang";
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -143,7 +144,7 @@ export function NewsletterSignup({ source = "Article footer newsletter" }: Props
             />
             <span>
               {c.consent}
-              {siteLang === "hr" && lang === "it" ? " " : null}
+              {isFullEdition(siteLang) && lang === "it" ? " " : null}
               <Link to="/privacy" className="underline hover:text-background">{c.privacy}</Link>.
             </span>
           </label>

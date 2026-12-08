@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { ServiceRequestDialog } from "@/components/ServiceRequestDialog";
 import { cn } from "@/lib/utils";
 import { lookup } from "@/lib/pageTranslator";
-import { assistantUiLanguage } from "@/lib/displayLang";
+import { assistantUiLanguage, isFullEdition } from "@/lib/displayLang";
 
 type Source = { slug: string; title: string; url: string };
 type Turn = {
@@ -170,7 +170,7 @@ function TopicRequestForm({ c, question, lang }: { c: TopicCopy; question: strin
         />
         <span>
           {c.topicConsent} —{" "}
-          <a href={display === "hr" ? "/hr/privacy" : "/privacy"} target="_blank" rel="noopener noreferrer" className="underline">
+          <a href={isFullEdition(display) ? `/${display}/privacy` : "/privacy"} target="_blank" rel="noopener noreferrer" className="underline">
             {c.topicPrivacy}
           </a>
         </span>
@@ -293,7 +293,7 @@ export function AskBmgWidget() {
                   <button
                     key={s}
                     type="button"
-                    onClick={() => void ask(display === "hr" ? lookup(s) ?? s : s)}
+                    onClick={() => void ask(isFullEdition(display) ? lookup(s) ?? s : s)}
                     className="w-full text-left text-sm rounded-lg border border-border px-3 py-2 text-foreground hover:bg-muted transition-colors"
                   >
                     {s}

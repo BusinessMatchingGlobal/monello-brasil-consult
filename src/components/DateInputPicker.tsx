@@ -6,7 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { hr } from "date-fns/locale";
+import { hr, pl } from "date-fns/locale";
+import { EDITION_UI, isFullEdition } from "@/lib/displayLang";
 import { useT } from "@/lib/i18n";
 
 type Props = {
@@ -129,9 +130,9 @@ export function DateInputPicker({
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0 pointer-events-auto" align="end">
           <Calendar
-            locale={display === "hr" ? hr : undefined}
-            labels={display === "hr" ? { labelMonthDropdown: () => "Mjesec", labelYearDropdown: () => "Godina" } : undefined}
-            classNames={display === "hr" ? {
+            locale={display === "hr" ? hr : display === "pl" ? pl : undefined}
+            labels={isFullEdition(display) ? { labelMonthDropdown: () => EDITION_UI[display].month, labelYearDropdown: () => EDITION_UI[display].year } : undefined}
+            classNames={isFullEdition(display) ? {
               vhidden: "sr-only",
               caption_dropdowns: "flex items-center justify-center gap-2 mx-8",
               dropdown_month: "[&>div]:hidden",

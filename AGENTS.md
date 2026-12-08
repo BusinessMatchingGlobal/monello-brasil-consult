@@ -37,3 +37,5 @@
 - The prerender loop must not clear #root before renderPage: renderPage unmounts and replaces the container itself, and pre-clearing causes React DOM-removal errors.
 - Croatian airport-country labels come from one pure helper in displayLabels (catalogue alias first, then standard region names, then the catalogue fallback), used by both the selected label and the option list; UF codes and source form values are never translated.
 - On Croatian routes the page translator skips Iubenda-owned roots (IUBENDA_OWNED_ROOTS: banner, overlay, preferences panel, floating buttons) for text, attributes and link rewriting, because Croatian has no Iubenda edition; app legal links are matched by DOM ownership, not destination, so they stay translated.
+- Polish (pl) is a full edition like Croatian (hreflang pl, og pl_PL, English legal fallback); edition rules key on isFullEdition/EDITION_UI, never one language code.
+- Only the Croatian catalogue is bundled; Polish labels read the translator's loaded catalogue, keeping the main bundle small.

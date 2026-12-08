@@ -1,34 +1,41 @@
 import hr from "@/data/displayTranslations/hr.json";
-import { sourceKey } from "./pageTranslator";
+import { lookup, sourceKey } from "./pageTranslator";
+import { EDITION_UI, isFullEdition } from "./displayLang";
 import type { Country } from "./countries";
 import type { Airport } from "./airports";
 
 const croatianCatalogue: Record<string, string> = hr;
 
-/** Use supplied Croatian text synchronously for controls and stateful metadata. */
+/** Catalogue text of a complete edition: Croatian is bundled, Polish reuses the catalogue the translator has loaded. */
+function catalogueText(source: string, display?: string | null): string | undefined {
+  if (display === "hr") return croatianCatalogue[sourceKey(source.replace(/\s+/g, " ").trim())];
+  if (display === "pl") return lookup(source) ?? undefined;
+  return undefined;
+}
+
+/** Use supplied Croatian or Polish text synchronously for controls and stateful metadata. */
 export function displayText(source: string, display?: string | null) {
-  return display === "hr"
-    ? croatianCatalogue[sourceKey(source.replace(/\s+/g, " ").trim())] ?? source
-    : source;
+  return catalogueText(source, display) ?? source;
 }
 
 export function countryDisplayName(country: Country, display?: string | null) {
-  if (display !== "hr") return country.name;
+  if (!isFullEdition(display)) return country.name;
   for (const alias of country.name.split(" / ")) {
-    const known = croatianCatalogue[sourceKey(alias)];
+    const known = catalogueText(alias, display);
     if (known) return known;
   }
   return country.name;
 }
 
 export function countrySearchValue(country: Country, display?: string | null) {
-  return display === "hr"
+  return isFullEdition(display)
     ? `${country.code} ${countryDisplayName(country, display)} ${country.name}`
     : `${country.code} ${country.name}`;
 }
 
 export function normalizeSearch(value: string) {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  // Polish ł has no decomposed form, so it is folded explicitly.
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ł/g, "l");
 }
 
 /** Italian airport-country labels whose approved Croatian text is stored under the English name. */
@@ -80,27 +87,27 @@ const AIRPORT_COUNTRY_REGION_CODES: Record<string, string> = {
   "Namibia": "NA",
 };
 
-let croatianRegionNames: Intl.DisplayNames | null | undefined;
+const regionNames: Record<string, Intl.DisplayNames | null> = {};
 
-function croatianRegionName(code: string) {
-  if (croatianRegionNames === undefined) {
+function croatianRegionName(code: string, display = "hr") {
+  if (regionNames[display] === undefined) {
     try {
-      croatianRegionNames = new Intl.DisplayNames(["hr"], { type: "region" });
+      regionNames[display] = new Intl.DisplayNames([display], { type: "region" });
     } catch {
-      croatianRegionNames = null;
+      regionNames[display] = null;
     }
   }
-  const name = croatianRegionNames?.of(code);
+  const name = regionNames[display]?.of(code);
   return name && name !== code ? name : undefined;
 }
 
-/** Country shown beside an airport; only Croatian changes, other locales keep the source label. */
+/** Country shown beside an airport; only complete editions change, other locales keep the source label. */
 export function airportCountryDisplayName(country: string, display?: string | null) {
-  if (display !== "hr") return country;
+  if (!isFullEdition(display)) return country;
   const alias = AIRPORT_COUNTRY_CATALOGUE_ALIASES[country];
   if (alias) return displayText(alias, display);
   const code = AIRPORT_COUNTRY_REGION_CODES[country];
-  if (code) return croatianRegionName(code) ?? displayText(country, display);
+  if (code) return croatianRegionName(code, display) ?? displayText(country, display);
   return displayText(country, display);
 }
 
@@ -111,7 +118,7 @@ export function airportRegionLabel(airport: Airport, display?: string | null) {
 }
 
 export function airportDisplayLabel(airport: Airport, display?: string | null) {
-  if (airport.isCity) return `${display === "hr" ? "Zračne luke na području" : "Aeroporti Area"} ${airport.city}`;
+  if (airport.isCity) return `${isFullEdition(display) ? EDITION_UI[display].cityAirports : "Aeroporti Area"} ${airport.city}`;
   if (airport.city && airport.uf) return `${airport.city} (${airport.uf}) — ${airport.name}`;
   if (airport.city && airport.country) return `${airport.city} (${airportCountryDisplayName(airport.country, display)}) — ${airport.name}`;
   return airport.name;

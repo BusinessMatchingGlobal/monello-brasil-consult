@@ -33,6 +33,7 @@ import { cn } from "@/lib/utils";
 import rneExample from "@/assets/rne-example.png.asset.json";
 import { LangSwitcher } from "@/components/LangSwitcher";
 import { UILangSwitcher } from "@/components/UILangSwitcher";
+import { EDITION_UI, isFullEdition } from "@/lib/displayLang";
 import { defaultPhonePrefix, prefixAfterLocaleChange } from "@/lib/flightPrefixes";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
@@ -69,7 +70,7 @@ const PREFIX_DEFS: Array<{ value: string; it: string; en: string; pt: string; es
 
 export function prefixesFor(lang: UILang, display?: string | null) {
   const prefixes = PREFIX_DEFS.map((p) => ({ value: p.value, label: `${p.value} ${p[lang]}` }));
-  return display === "hr" ? [...prefixes, { value: "+385", label: "+385 Hrvatska" }] : prefixes;
+  return isFullEdition(display) ? [...prefixes, { value: EDITION_UI[display].dial, label: EDITION_UI[display].dialLabel }] : prefixes;
 }
 
 const numberSchema = z.string().trim().min(5).max(20);

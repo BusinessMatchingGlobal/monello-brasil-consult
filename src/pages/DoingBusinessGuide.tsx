@@ -5,10 +5,12 @@ import { useT } from "@/lib/i18n";
 import { SITE, useCanonical } from "@/lib/useCanonical";
 import { ShareBlock } from "@/components/ShareBlock";
 import { useEffect } from "react";
+import { DISPLAY_HREFLANG, isFullEdition } from "@/lib/displayLang";
 
 export function guideSchemaIdentity(display?: string | null) {
-  const url = SITE + (display === "hr" ? "/hr" : "") + "/guides/doing-business-in-brazil";
-  return { inLanguage: display === "hr" ? "hr-HR" : "en", url, mainEntityOfPage: url };
+  const edition = isFullEdition(display) ? display : null;
+  const url = SITE + (edition ? `/${edition}` : "") + "/guides/doing-business-in-brazil";
+  return { inLanguage: edition ? DISPLAY_HREFLANG[edition] : "en", url, mainEntityOfPage: url };
 }
 
 export default function DoingBusinessGuide() {

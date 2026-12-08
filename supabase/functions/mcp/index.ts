@@ -242,7 +242,7 @@ function familyPath(key, lang) {
 }
 
 // src/lib/displayLang.ts
-var DISPLAY_LANGS = ["de", "es", "fr", "hr"];
+var DISPLAY_LANGS = ["de", "es", "fr", "hr", "pl"];
 var EXPORT_PATH = "/brasilexportacao";
 function isDisplayLang(value) {
   return DISPLAY_LANGS.includes(value);

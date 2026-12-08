@@ -1,14 +1,14 @@
 import type { DisplayLang, DisplayRoute } from "./displayLang";
-import { displayPathFor, parseDisplayPath } from "./displayLang";
+import { FULL_EDITIONS, displayPathFor, isFullEdition, parseDisplayPath } from "./displayLang";
 import { getArticleByPath, getGroupSlug } from "./analysis";
 
 /**
- * Pure Croatian path rules, kept free of the translator and i18n so the language
+ * Pure path rules of the complete editions (Croatian, and Polish on the same pattern), kept free of the translator and i18n so the language
  * switch, the stale-alias redirect and the DOM link rewriter share one source.
  */
 
 /** Display languages whose Brazil → Europe pages link to the shared (Italian-route) article edition. */
-const CROSS_EDITION_LANGS = new Set<DisplayLang>(["hr"]);
+const CROSS_EDITION_LANGS = new Set<DisplayLang>(FULL_EDITIONS);
 
 /** /hr/br/<article> or /pt/<article> on a /hr/br page → common /hr/<article group>. */
 export function crossEditionArticlePath(path: string, r: DisplayRoute | null): string | null {
@@ -19,20 +19,23 @@ export function crossEditionArticlePath(path: string, r: DisplayRoute | null): s
 }
 
 const CROATIAN_SHARED_TAILS = new Set(["/About_us", "/Transfer_the_method", "/ethics", "/fly", "/privacy", "/sample-report", "/news"]);
+/** Mislocalized CTA tails (after the edition prefix) and their correct address. */
 const CROATIAN_CTA_PATHS: Record<string, string> = {
-  "/hr/services/is-brazil-worth-it": "/hr/servizi/il-brasile-conviene",
-  "/hr/services/prepare-your-entry": "/hr/servizi/preparare-ingresso",
-  "/hr/servicos/a-europa-vale-a-pena": "/hr/br/servicos/a-europa-vale-a-pena",
-  "/hr/servicos/preparar-a-entrada": "/hr/br/servicos/preparar-a-entrada",
+  "/services/is-brazil-worth-it": "/servizi/il-brasile-conviene",
+  "/services/prepare-your-entry": "/servizi/preparare-ingresso",
+  "/servicos/a-europa-vale-a-pena": "/br/servicos/a-europa-vale-a-pena",
+  "/servicos/preparar-a-entrada": "/br/servicos/preparar-a-entrada",
 };
 
 export function croatianNavigationPath(path: string, r: DisplayRoute | null): string | null {
-  if (r?.display !== "hr") return null;
+  if (!r || !isFullEdition(r.display)) return null;
+  const edition = "/" + r.display;
   const clean = path.replace(/\/+$/, "") || "/";
-  if (CROATIAN_CTA_PATHS[clean]) return CROATIAN_CTA_PATHS[clean];
-  if (clean === "/privacy") return "/hr/privacy";
-  const tail = clean.replace(/^\/(?:hr\/br|pt)(?=\/)/, "");
-  if (CROATIAN_SHARED_TAILS.has(tail) && tail !== clean) return "/hr" + tail;
+  const cta = clean.startsWith(edition + "/") ? CROATIAN_CTA_PATHS[clean.slice(edition.length)] : undefined;
+  if (cta) return edition + cta;
+  if (clean === "/privacy") return edition + "/privacy";
+  const tail = clean.startsWith(edition + "/br/") ? clean.slice(edition.length + 3) : clean.replace(/^\/pt(?=\/)/, "");
+  if (CROATIAN_SHARED_TAILS.has(tail) && tail !== clean) return edition + tail;
   return null;
 }
 
@@ -42,7 +45,7 @@ export function croatianNavigationPath(path: string, r: DisplayRoute | null): st
  */
 export function croatianPreferredPath(pathname: string): string | null {
   const r = parseDisplayPath(pathname);
-  if (r?.display !== "hr") return null;
+  if (!r || !isFullEdition(r.display)) return null;
   const clean = pathname.replace(/\/+$/, "") || "/";
   const next = croatianNavigationPath(clean, r) ?? crossEditionArticlePath(clean, r);
   return next && next !== clean ? next : null;

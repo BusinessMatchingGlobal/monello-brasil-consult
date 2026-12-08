@@ -1,3 +1,4 @@
+import { isFullEdition } from "@/lib/displayLang";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { MailCheck } from "lucide-react";
@@ -186,7 +187,7 @@ export function NewsletterPopup({ open, onOpenChange, prefill, source = "Newslet
                 <Checkbox checked={consent} onCheckedChange={(value) => setConsent(value === true)} className="mt-0.5" />
                 <span>
                   {c.consent}
-                  {siteLang === "hr" && lang === "it" ? " " : null}
+                  {isFullEdition(siteLang) && lang === "it" ? " " : null}
                   <Link to="/privacy" className="text-primary underline underline-offset-4">
                     {c.privacy}
                   </Link>

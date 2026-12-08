@@ -9,6 +9,7 @@ export const FAQ_PATHS: Record<SiteLang, string> = {
   es: "/es/preguntas-frecuentes",
   fr: "/fr/foire-aux-questions",
   hr: "/hr/cesto-postavljana-pitanja",
+  pl: "/pl/najczesciej-zadawane-pytania",
 };
 
 export const FAQ_LABELS: Record<SiteLang, string> = {
@@ -19,9 +20,10 @@ export const FAQ_LABELS: Record<SiteLang, string> = {
   es: "Preguntas frecuentes",
   fr: "Foire aux questions",
   hr: "Često postavljana pitanja",
+  pl: "Najczęściej zadawane pytania",
 };
 
-export const FAQ_HREFLANG: Record<SiteLang, string> = { en: "en", it: "it", pt: "pt-BR", de: "de", es: "es", fr: "fr", hr: "hr-HR" };
+export const FAQ_HREFLANG: Record<SiteLang, string> = { en: "en", it: "it", pt: "pt-BR", de: "de", es: "es", fr: "fr", hr: "hr-HR", pl: "pl" };
 
 /** Site language of an FAQ URL, or null when the path is not one of the FAQ pages. */
 export function faqLangForPath(pathname: string): SiteLang | null {

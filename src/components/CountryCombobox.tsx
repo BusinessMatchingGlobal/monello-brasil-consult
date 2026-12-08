@@ -13,6 +13,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { COUNTRIES } from "@/lib/countries";
 import { useT } from "@/lib/i18n";
+import { isFullEdition } from "@/lib/displayLang";
 import { countryDisplayName, countrySearchValue, normalizeSearch } from "@/lib/displayLabels";
 
 type Props = {
@@ -69,7 +70,7 @@ export function CountryCombobox({
         <Command
           filter={(itemValue, search) => {
             if (!search) return 1;
-            return (display === "hr"
+            return (isFullEdition(display)
               ? normalizeSearch(itemValue).includes(normalizeSearch(search))
               : itemValue.toLowerCase().includes(search.toLowerCase())) ? 1 : 0;
           }}

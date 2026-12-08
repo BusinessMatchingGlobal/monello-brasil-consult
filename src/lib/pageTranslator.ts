@@ -1,5 +1,5 @@
 import type { DisplayLang, DisplayRoute } from "./displayLang";
-import { displayPathFor, parseDisplayPath } from "./displayLang";
+import { displayPathFor, isFullEdition, parseDisplayPath } from "./displayLang";
 import { portugueseToItalian } from "./displayAliases";
 import { croatianNavigationPath, croatianPreferredPath, crossEditionArticlePath } from "./croatianPaths";
 
@@ -25,6 +25,7 @@ const loaders: Record<DisplayLang, () => Promise<{ default: Catalogue }>> = {
   es: () => import("@/data/displayTranslations/es.json"),
   fr: () => import("@/data/displayTranslations/fr.json"),
   hr: () => import("@/data/displayTranslations/hr.json"),
+  pl: () => import("@/data/displayTranslations/pl.json"),
 };
 
 export function sourceKey(text: string): string {
@@ -86,8 +87,8 @@ function setText(node: Text, value: string) {
  */
 export const IUBENDA_OWNED_ROOTS = "#iubenda-cs-banner, #iubenda-cs-overlay, .iubenda-cs-container, #iubenda-iframe, .iubenda-tp-btn, .iubenda-tp-alert-btn, .iubenda-uspr-btn";
 
-/** Croatian has no Iubenda edition, so the vendor's own wording, attributes and links are left exactly as served. */
-const vendorOwned = (el: Element | null | undefined) => route?.display === "hr" && Boolean(el?.closest?.(IUBENDA_OWNED_ROOTS));
+/** Croatian and Polish have no Iubenda edition, so the vendor's own wording, attributes and links are left exactly as served. */
+const vendorOwned = (el: Element | null | undefined) => isFullEdition(route?.display) && Boolean(el?.closest?.(IUBENDA_OWNED_ROOTS));
 
 /** Approved FAQ copy is published per language and must never be re-translated. */
 const blocked = (node: Node | null) => {
@@ -260,7 +261,7 @@ export function translateSubtree(root: Node) {
       const el = node as Element;
       // Form fields keep typed text untouched, but their placeholder/label attributes are translated.
       if (el.tagName.toUpperCase() === "TEXTAREA") translateAttributes(el);
-      if (SKIP.has(el.tagName.toUpperCase()) || el.hasAttribute("data-no-translate") || (route?.display === "hr" && el.matches(IUBENDA_OWNED_ROOTS))) { node = walker.nextSibling() ?? nextOutside(walker); continue; }
+      if (SKIP.has(el.tagName.toUpperCase()) || el.hasAttribute("data-no-translate") || (isFullEdition(route?.display) && el.matches(IUBENDA_OWNED_ROOTS))) { node = walker.nextSibling() ?? nextOutside(walker); continue; }
       elements.push(el);
       translateAttributes(el);
     } else if (node.nodeType === 3) texts.push(node as Text);

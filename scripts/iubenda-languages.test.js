@@ -31,6 +31,17 @@ describe("Iubenda language alignment", () => {
     for (const lang of ["en", "it", "pt"]) expect(iubenda(lang)).toEqual(Object.values(legalLinks(lang)));
   });
 
+  test("Polish has no hosted documents yet: it links the English set and flags the destination language", () => {
+    expect(legalLinks("pl")).toEqual(legalLinks("en"));
+    for (const content of ["it", "pt"]) {
+      const hosted = getFooterNavigation(content, "pl").flatMap(g => g.children ?? []).filter(l => l.href.includes("iubenda.com"));
+      expect(hosted.map(l => l.href)).toEqual(Object.values(legalLinks("en")));
+      expect(hosted.map(l => l.languageNote)).toEqual(["(w języku angielskim)", "(w języku angielskim)", "(w języku angielskim)"]);
+      const own = getFooterNavigation(content, content).flatMap(g => g.children ?? []).filter(l => l.href.includes("iubenda.com"));
+      expect(hosted.map(l => l.label)).toEqual(own.map(l => l.label));
+    }
+  });
+
   test("Croatian has no hosted documents: it links the English set and flags the destination language", () => {
     expect(Object.keys(LEGAL_DOCUMENTS)).toEqual(["en", "it", "pt", "de", "es", "fr"]);
     expect(legalLinks("hr")).toEqual(legalLinks("en"));
@@ -68,6 +79,7 @@ describe("Iubenda language alignment", () => {
       "/es/": "es", "/es/br/About_us": "es", "/es/preguntas-frecuentes": "es",
       "/fr": "fr", "/fr/br": "fr", "/fr/foire-aux-questions": "fr",
       "/hr": "en", "/hr/br": "en", "/hr/brasilexportacao": "en", "/hr/cesto-postavljana-pitanja": "en",
+      "/pl": "en", "/pl/br": "en", "/pl/brasilexportacao": "en", "/pl/najczesciej-zadawane-pytania": "en",
       "/nl": "en",
     };
     for (const [path, lang] of Object.entries(cases)) expect(langFor(path)).toBe(lang);

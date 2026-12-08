@@ -19,7 +19,7 @@ export default function BeforeYouChoose() {
   useCanonical("/before-you-choose", {
     title: copy.title,
     description: copy.description,
-    exactAlternates: [{ hreflang: "pt-BR", href: `${SITE}/pt/before-you-choose` }, { hreflang: "hr-HR", href: `${SITE}/hr/br/before-you-choose` }],
+    exactAlternates: [{ hreflang: "pt-BR", href: `${SITE}/pt/before-you-choose` }, { hreflang: "hr-HR", href: `${SITE}/hr/br/before-you-choose` }, { hreflang: "pl", href: `${SITE}/pl/br/before-you-choose` }],
   });
   useEffect(() => {
     let robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
