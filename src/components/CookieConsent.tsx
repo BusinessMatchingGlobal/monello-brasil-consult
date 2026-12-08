@@ -8,6 +8,11 @@ const copy = {
     accept: "Accept",
     decline: "Decline",
   },
+  pl: {
+    text: "Za Państwa zgodą używamy narzędzi Google Analytics 4 do analizy ruchu w serwisie oraz LinkedIn Insight Tag do mierzenia skuteczności kampanii reklamowych.",
+    accept: "Akceptuję",
+    decline: "Odrzucam",
+  },
   it: {
     text: "Utilizziamo cookie per analizzare il traffico del sito e migliorare la tua esperienza. I cookie analitici sono facoltativi.",
     accept: "Accetta",
@@ -21,7 +26,7 @@ const copy = {
 };
 
 export function CookieConsent() {
-  const { lang } = useT();
+  const { lang, display } = useT();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -32,7 +37,7 @@ export function CookieConsent() {
   }, []);
 
   if (!open) return null;
-  const c = copy[lang];
+  const c = copy[display === "pl" ? "pl" : lang];
 
   const choose = (v: "accepted" | "declined") => {
     setConsent(v);

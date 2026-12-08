@@ -7,7 +7,7 @@ import { useT, type Lang } from "@/lib/i18n";
 import { useCanonical } from "@/lib/useCanonical";
 import { displayText } from "@/lib/displayLabels";
 
-const copy: Record<Lang, {
+const copy: Record<Lang | "pl", {
   loading: string;
   successTitle: string;
   successBody: string;
@@ -19,6 +19,18 @@ const copy: Record<Lang, {
   invalidBody: string;
   backHome: string;
 }> = {
+  pl: {
+    loading: "Trwa potwierdzanie zapisu…",
+    successTitle: "Zapis potwierdzony",
+    successBody: "Dziękujemy! Subskrypcja newslettera #CustoBrasil jest już aktywna.",
+    alreadyTitle: "Subskrypcja jest już aktywna",
+    alreadyBody: "Ten adres e-mail został już potwierdzony. Nie trzeba nic więcej robić.",
+    errorTitle: "Nie udało się potwierdzić zapisu",
+    errorBody: "Prosimy spróbować ponownie lub poprosić o nowy link na stronie BMG.",
+    invalidTitle: "Nieprawidłowy link",
+    invalidBody: "Brakuje linku potwierdzającego lub link jest nieprawidłowy. Można ponownie zgłosić zapis na stronie głównej.",
+    backHome: "Wróć na stronę główną",
+  },
   it: {
     loading: "Sto confermando la tua iscrizione…",
     successTitle: "Iscrizione confermata",
@@ -61,7 +73,7 @@ type State = "loading" | "success" | "already" | "invalid" | "error";
 
 export default function NewsletterConfirm() {
   const { lang, display } = useT();
-  const c = copy[lang];
+  const c = copy[display === "pl" ? "pl" : lang];
   const [params] = useSearchParams();
   const [state, setState] = useState<State>("loading");
 

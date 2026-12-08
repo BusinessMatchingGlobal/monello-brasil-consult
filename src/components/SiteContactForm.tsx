@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { trackContactForm } from "@/lib/analytics";
 import { pathForLang } from "@/lib/langPath";
 import { lookup } from "@/lib/pageTranslator";
+
 import { isFullEdition } from "@/lib/displayLang";
 
 const EMAIL = "info@businessmatching.global";
@@ -40,12 +41,12 @@ export function SiteContactForm({ subject: subjectProp, copy }: {
     const message = (data.get("message") as string) || "";
     const consent = data.get("consent") === "on";
     if (!name.trim() || !email.trim() || !message.trim()) {
-      toast.error("Please fill in name, email and message.");
+      toast.error(display === "pl" ? "Prosimy podać imię i nazwisko, adres e-mail i treść wiadomości." : "Please fill in name, email and message.");
       return;
     }
     if (!consent) {
       trackContactForm("validation_error", `Contact form — ${page}`, { reason: "consent" });
-      toast.error(t.consent.required);
+      toast.error(display === "pl" ? "Aby wysłać wiadomość, prosimy zaznaczyć pole zgody." : t.consent.required);
       return;
     }
     setSubmitting(true);
@@ -61,18 +62,19 @@ export function SiteContactForm({ subject: subjectProp, copy }: {
             message,
             source: `Contact form — ${page}`.slice(0, 120),
             page,
+            ...(display === "pl" ? { language: "pl" } : {}),
             submittedAt: new Date().toISOString(),
           },
         },
       });
       if (error) throw error;
       trackContactForm("success", `Contact form — ${page}`);
-      toast.success("Thanks — your message has been sent.");
+      toast.success(display === "pl" ? "Dziękujemy. Wiadomość została wysłana." : "Thanks — your message has been sent.");
       form.reset();
     } catch (err) {
       trackContactForm("error", `Contact form — ${page}`);
       console.error("Contact form send failed", err);
-      toast.error("Sending failed. Please try again or email us directly.");
+      toast.error(display === "pl" ? "Nie udało się wysłać wiadomości. Prosimy spróbować ponownie lub napisać do nas bezpośrednio na adres e-mail." : "Sending failed. Please try again or email us directly.");
     } finally {
       setSubmitting(false);
     }
@@ -118,7 +120,7 @@ export function SiteContactForm({ subject: subjectProp, copy }: {
             <input type="hidden" name="page" value={page} />
             <div>
               <Label htmlFor="name" className="text-background/70 text-xs tracking-wider uppercase">
-                {t.contact.name}
+                {display === "pl" ? "Imię i nazwisko" : t.contact.name}
               </Label>
               <Input
                 id="name"
@@ -130,7 +132,7 @@ export function SiteContactForm({ subject: subjectProp, copy }: {
             </div>
             <div>
               <Label htmlFor="email" className="text-background/70 text-xs tracking-wider uppercase">
-                {t.contact.email}
+                {display === "pl" ? "Adres e-mail" : t.contact.email}
               </Label>
               <Input
                 id="email"
@@ -143,7 +145,7 @@ export function SiteContactForm({ subject: subjectProp, copy }: {
             </div>
             <div>
               <Label htmlFor="company" className="text-background/70 text-xs tracking-wider uppercase">
-                {t.contact.company}
+                {display === "pl" ? "Firma (opcjonalnie)" : t.contact.company}
               </Label>
               <Input
                 id="company"
@@ -157,7 +159,7 @@ export function SiteContactForm({ subject: subjectProp, copy }: {
                 htmlFor="message"
                 className="text-background/70 text-xs tracking-wider uppercase"
               >
-                {t.contact.message}
+                {display === "pl" ? "Treść wiadomości" : t.contact.message}
               </Label>
               <Textarea
                 id="message"
@@ -170,7 +172,7 @@ export function SiteContactForm({ subject: subjectProp, copy }: {
               />
             </div>
             <Button type="submit" size="lg" disabled={submitting} className="rounded-full w-full h-12">
-              {submitting ? "…" : t.contact.send} <ArrowRight className="ml-1 h-4 w-4" />
+              {submitting ? "…" : display === "pl" ? "Wyślij wiadomość" : t.contact.send} <ArrowRight className="ml-1 h-4 w-4" />
             </Button>
             <label className="flex items-start gap-3 text-xs text-background/70 leading-relaxed cursor-pointer">
               <input
@@ -180,11 +182,11 @@ export function SiteContactForm({ subject: subjectProp, copy }: {
                 className="mt-0.5 h-4 w-4 rounded border-background/30 bg-background/[0.04] accent-primary"
               />
               <span>
-                {t.consent.label}{" "}
+                {display === "pl" ? "Znam zasady opisane w dokumencie" : t.consent.label}{" "}
                 <Link to="/privacy" className="underline hover:text-background">
-                  {t.consent.link}
+                  {display === "pl" ? "„Polityka prywatności”" : t.consent.link}
                 </Link>{" "}
-                {t.consent.suffix}
+                {display === "pl" ? "i wyrażam zgodę na przetwarzanie moich danych osobowych w celu udzielenia odpowiedzi na zapytanie." : t.consent.suffix}
               </span>
             </label>
           </form>
@@ -194,4 +196,3 @@ export function SiteContactForm({ subject: subjectProp, copy }: {
     </section>
   );
 }
-

@@ -19,6 +19,11 @@ function json(status: number, body: unknown) {
   })
 }
 
+function confirmationUrl(token: string, language: string): string {
+  const prefix = language === 'pl' ? '/pl' : ''
+  return `${APP_ORIGIN}${prefix}/newsletter/confirm?token=${encodeURIComponent(token)}`
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders })
   if (req.method !== 'POST') return json(405, { error: 'Method not allowed' })
@@ -33,7 +38,7 @@ Deno.serve(async (req) => {
   const firstName = String(payload?.firstName ?? '').trim().slice(0, 80)
   const lastName = String(payload?.lastName ?? '').trim().slice(0, 80)
   const email = String(payload?.email ?? '').trim().toLowerCase().slice(0, 255)
-  const language = ['it', 'en', 'pt'].includes(payload?.language) ? payload.language : 'it'
+  const language = ['it', 'en', 'pt', 'pl'].includes(payload?.language) ? payload.language : 'it'
   const source = String(payload?.source ?? 'Newsletter popup').slice(0, 120)
   const newsletterName = String(payload?.newsletterName ?? '#CustoBrasil').slice(0, 40)
   const consent = payload?.consent === true
@@ -77,7 +82,7 @@ Deno.serve(async (req) => {
     if (!existing.confirmation_token || Date.now() - lastSent < RESEND_COOLDOWN_MS) {
       return json(200, { ok: true })
     }
-    const storedLanguage = ['it', 'en', 'pt'].includes(existing.language ?? '') ? existing.language : 'it'
+    const storedLanguage = ['it', 'en', 'pt', 'pl'].includes(existing.language ?? '') ? existing.language : 'it'
     const { error: touchError } = await supabase
       .from('newsletter_subscribers')
       .update({ confirmation_sent_at: new Date().toISOString() })
@@ -91,7 +96,7 @@ Deno.serve(async (req) => {
         idempotencyKey: `newsletter-confirm-${existing.confirmation_token}-${lastSent}`,
         templateData: {
           firstName: existing.first_name ?? '',
-          confirmUrl: `${APP_ORIGIN}/newsletter/confirm?token=${existing.confirmation_token}`,
+          confirmUrl: confirmationUrl(existing.confirmation_token, storedLanguage),
           language: storedLanguage,
           newsletterName,
         },
@@ -128,7 +133,7 @@ Deno.serve(async (req) => {
     return json(500, { error: 'save_failed' })
   }
 
-  const confirmUrl = `${APP_ORIGIN}/newsletter/confirm?token=${token}`
+  const confirmUrl = confirmationUrl(token, language)
 
   try {
     await sendTemplateEmailLogged('newsletter-confirm', email, {

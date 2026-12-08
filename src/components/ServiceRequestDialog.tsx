@@ -11,6 +11,19 @@ import { useT } from "@/lib/i18n";
 import { pathForLang } from "@/lib/langPath";
 
 const COPY = {
+  pl: {
+    missing: "Prosimy podać imię i nazwisko oraz adres e-mail.",
+    consent: "Aby wysłać zapytanie, prosimy zaznaczyć pole zgody.",
+    ok: "Wiadomość została wysłana. Wkrótce się z Państwem skontaktujemy.",
+    fail: "Nie udało się wysłać wiadomości. Prosimy spróbować ponownie lub napisać do nas e-mailem.",
+    title: "Zapytanie o usługę",
+    desc: "Prosimy podać dane kontaktowe. Skontaktujemy się z Państwem, żeby bezpłatnie wstępnie omówić sprawę.",
+    name: "Imię i nazwisko *",
+    company: "Firma",
+    message: "Prosimy krótko opisać, czego Państwo potrzebują",
+    agree: "Wyrażam zgodę na przetwarzanie moich danych zgodnie z",
+    send: "Wyślij zapytanie",
+  },
   it: {
     missing: "Inserisci nome ed email.", consent: "È necessario accettare l'informativa privacy.",
     ok: "Richiesta inviata. Ti risponderemo al più presto.", fail: "Invio non riuscito. Riprova o scrivici via email.",
@@ -41,8 +54,8 @@ export function ServiceRequestDialog({
   service: string | null;
   onOpenChange: (open: boolean) => void;
 }) {
-  const { lang } = useT();
-  const c = COPY[lang];
+  const { lang, display } = useT();
+  const c = COPY[display === "pl" ? "pl" : lang];
   const { pathname } = useLocation();
   const page = pathForLang(lang, pathname);
   const [submitting, setSubmitting] = useState(false);
@@ -74,6 +87,7 @@ export function ServiceRequestDialog({
             company: company || "—",
             message: `Service: ${service}\nPage: ${page}\n\n${message || "—"}`,
             source: `Service request — ${service} — ${page}`.slice(0, 120),
+            ...(display === "pl" ? { language: "pl" } : {}),
             submittedAt: new Date().toISOString(),
           },
         },
@@ -119,7 +133,7 @@ export function ServiceRequestDialog({
             <input type="checkbox" name="consent" required className="mt-0.5 h-4 w-4 accent-primary" />
             <span>
               {c.agree}{" "}
-              <Link to="/privacy" className="underline hover:text-foreground">privacy policy</Link>.
+              <Link to="/privacy" className="underline hover:text-foreground">{display === "pl" ? "polityką prywatności" : "privacy policy"}</Link>.
             </span>
           </label>
           <Button type="submit" disabled={submitting} className="w-full rounded-full h-11">

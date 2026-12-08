@@ -14,6 +14,7 @@ import { guideSchemaIdentity } from "../pages/DoingBusinessGuide";
 import { buildSitemap } from "../../scripts/sitemap";
 import pl from "../data/displayTranslations/pl.json";
 import hr from "../data/displayTranslations/hr.json";
+import de from "../data/displayTranslations/de.json";
 import plFaq from "../../editorial-review/faq/pl.json";
 import hrFaq from "../../editorial-review/faq/hr.json";
 
@@ -23,9 +24,9 @@ const POLISH_LETTERS = /[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/;
 const CROATIAN_ONLY = /[čđšžČĐŠŽ]/;
 
 describe("Polish edition", () => {
-  test("catalogue covers every key of the Croatian reference edition, with nothing extra", () => {
-    expect(Object.keys(pl).sort()).toEqual(Object.keys(hr).sort());
-    expect(Object.keys(pl)).toHaveLength(3312);
+  test("catalogue includes all reference keys and allows Polish-specific copy", () => {
+    const referenceKeys = new Set([...Object.keys(hr), ...Object.keys(de)]);
+    expect([...referenceKeys].filter(key => !Object.hasOwn(pl, key))).toEqual([]);
     expect(Object.values(pl).every(v => typeof v === "string" && v.trim().length > 0)).toBe(true);
   });
   test("catalogue is written in Polish, with its diacritics and without Croatian leftovers", () => {
@@ -124,3 +125,4 @@ describe("Polish edition", () => {
     expect(xml).toContain(`hreflang="hr-HR" href="${SITE}/hr/br"`);
   });
 });
+

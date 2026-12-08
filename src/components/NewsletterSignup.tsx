@@ -9,6 +9,20 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
 export const NEWSLETTER_COPY = {
+  pl: {
+    title: "Zapisz się na newsletter #CustoBrasil",
+    sub: "Aktualności i analizy z Brazylii i innych rynków. Rezygnacja z subskrypcji jest możliwa w każdej chwili, jednym kliknięciem.",
+    first: "Imię",
+    last: "Nazwisko",
+    email: "Adres e-mail",
+    cta: "Zapisz się",
+    consent: "Wyrażam zgodę na otrzymywanie newslettera i potwierdzam znajomość ",
+    privacy: "polityki prywatności",
+    success: "Prosimy sprawdzić pocztę i potwierdzić zapis. Wiadomość może trafić do folderu Spam lub Oferty.",
+    invalid: "Prosimy podać imię, nazwisko i poprawny adres e-mail.",
+    consentRequired: "Aby zapisać się na newsletter, prosimy zaznaczyć pole zgody.",
+    error: "Nie udało się wysłać zgłoszenia. Prosimy spróbować ponownie.",
+  },
   it: {
     title: "Iscriviti alla newsletter #CustoBrasil",
     sub: "Aggiornamenti, analisi e approfondimenti sul Brasile e oltre. Niente spam. Puoi annullare l'iscrizione in qualsiasi momento con un solo clic.",
@@ -57,7 +71,7 @@ type Props = { source?: string };
 
 export function NewsletterSignup({ source = "Article footer newsletter" }: Props) {
   const { lang, siteLang } = useT();
-  const c = NEWSLETTER_COPY[lang];
+  const c = NEWSLETTER_COPY[siteLang === "pl" ? "pl" : lang];
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -81,7 +95,7 @@ export function NewsletterSignup({ source = "Article footer newsletter" }: Props
     setSubmitting(true);
     try {
       const { error } = await supabase.functions.invoke("newsletter-subscribe", {
-        body: { firstName: fn, lastName: ln, email: em, language: lang, source, consent: true },
+        body: { firstName: fn, lastName: ln, email: em, language: siteLang === "pl" ? "pl" : lang, source, consent: true },
       });
       if (error) throw error;
       setSent(true);
