@@ -1,5 +1,5 @@
 import type { Lang } from "./lang";
-import { currentDisplayRoute, displayPathFor, parseDisplayPath, DISPLAY_LANGS, SITE_LANGS, type SiteLang } from "./displayLang";
+import { currentDisplayRoute, displayPathFor, parseDisplayPath, DISPLAY_LANGS, FULL_EDITIONS, SITE_LANGS, type SiteLang } from "./displayLang";
 import { faqLangForPath } from "./faqPages";
 
 /** Languages that live under a URL prefix. English is served at the root. */
@@ -31,7 +31,7 @@ export function availablePageLanguages(pathname: string): SiteLang[] {
   if (faqLangForPath(pathname)) return [...SITE_LANGS];
   if (isExportServicesPath(pathname)) return ["pt", ...DISPLAY_LANGS];
   const rest = stripLangPrefix(pathname).toLowerCase();
-  if (rest === "/before-you-choose") return ["pt", "hr", "pl"];
+  if (rest === "/before-you-choose") return ["pt", ...FULL_EDITIONS];
   return rest === "/before-entrusting-brazil"
     ? ["en", "it", ...DISPLAY_LANGS]
     : ["en", "it", "pt", ...DISPLAY_LANGS];

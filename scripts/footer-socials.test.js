@@ -9,7 +9,7 @@ const THREADS_URL = "https://www.threads.com/@business_matching_global";
 const THREADS_LABEL = "Threads (@business_matching_global)";
 const X_URL = "https://x.com/B_M_Global";
 const X_LABEL = "X (@B_M_Global)";
-const LANGS = ["/", "/it", "/pt", "/de", "/es", "/fr", "/de/br", "/hr", "/hr/br"];
+const LANGS = ["/", "/it", "/pt", "/de", "/es", "/fr", "/de/br", "/hr", "/hr/br", "/pl", "/pl/br"];
 
 function sameAsOf(doc) {
   for (const script of doc.querySelectorAll('script[type="application/ld+json"]')) {

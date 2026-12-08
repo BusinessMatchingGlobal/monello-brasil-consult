@@ -1,3 +1,4 @@
+import { isFullEdition } from "@/lib/displayLang";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { MailCheck } from "lucide-react";
@@ -48,7 +49,7 @@ const copy: Record<Lang | "pl", {
     firstName: "Imię",
     lastName: "Nazwisko",
     email: "Służbowy adres e-mail",
-    consent: "Wyrażam zgodę na otrzymywanie informacji i newslettera Business Matching Global oraz potwierdzam znajomość",
+    consent: "Wyrażam zgodę na otrzymywanie informacji i newslettera Business Matching Global oraz potwierdzam znajomość ",
     privacy: "polityki prywatności",
     submit: "Zapisz się",
     successTitle: "Sprawdź pocztę",
@@ -201,7 +202,7 @@ export function NewsletterPopup({ open, onOpenChange, prefill, source = "Newslet
                 <Checkbox checked={consent} onCheckedChange={(value) => setConsent(value === true)} className="mt-0.5" />
                 <span>
                   {c.consent}
-                  {siteLang === "pl" || (siteLang === "hr" && lang === "it") ? " " : null}
+                  {isFullEdition(siteLang) && lang === "it" ? " " : null}
                   <Link to="/privacy" className="text-primary underline underline-offset-4">
                     {c.privacy}
                   </Link>

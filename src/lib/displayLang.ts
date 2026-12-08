@@ -13,9 +13,23 @@ import type { Lang } from "./lang";
  */
 export type DisplayLang = "de" | "es" | "fr" | "hr" | "pl";
 export type SiteLang = Lang | DisplayLang;
-/** Only Croatian opts into the assistant hint; other editions retain their source language. */
-export function assistantUiLanguage(contentLang: Lang, display?: DisplayLang): Lang | "hr" {
-  return display === "hr" ? "hr" : contentLang;
+/**
+ * Croatian and Polish are complete editions: besides the catalogue they carry their own form
+ * defaults, shared-page routing, assistant hint and an English fallback for hosted legal documents.
+ */
+export type FullEdition = "hr" | "pl";
+export const FULL_EDITIONS: FullEdition[] = ["hr", "pl"];
+export function isFullEdition(value?: string | null): value is FullEdition {
+  return value === "hr" || value === "pl";
+}
+/** Edition-specific interface data that is not page copy (dial code, calendar and airport-picker labels). */
+export const EDITION_UI: Record<FullEdition, { dial: string; dialLabel: string; month: string; year: string; area: string; cityAirports: string }> = {
+  hr: { dial: "+385", dialLabel: "+385 Hrvatska", month: "Mjesec", year: "Godina", area: "Područje", cityAirports: "Zračne luke na području" },
+  pl: { dial: "+48", dialLabel: "+48 Polska", month: "Miesiąc", year: "Rok", area: "Obszar", cityAirports: "Lotniska – obszar" },
+};
+/** Only complete editions opt into the assistant hint; other editions retain their source language. */
+export function assistantUiLanguage(contentLang: Lang, display?: DisplayLang | null): Lang | FullEdition {
+  return isFullEdition(display) ? display : contentLang;
 }
 export const DISPLAY_LANGS: DisplayLang[] = ["de", "es", "fr", "hr", "pl"];
 export const SITE_LANGS: SiteLang[] = ["en", "it", "pt", "de", "es", "fr", "hr", "pl"];
@@ -25,7 +39,7 @@ export const SITE_LANG_LABEL: Record<SiteLang, string> = {
 };
 /** Full language names, shown as accessible labels in language switches. */
 export const SITE_LANG_NAME: Partial<Record<SiteLang, string>> = { hr: "Hrvatski", pl: "Polski" };
-export const DISPLAY_HREFLANG: Record<DisplayLang, string> = { de: "de", es: "es", fr: "fr", hr: "hr-HR", pl: "pl-PL" };
+export const DISPLAY_HREFLANG: Record<DisplayLang, string> = { de: "de", es: "es", fr: "fr", hr: "hr-HR", pl: "pl" };
 export const DISPLAY_OG_LOCALE: Record<DisplayLang, string> = { de: "de_DE", es: "es_ES", fr: "fr_FR", hr: "hr_HR", pl: "pl_PL" };
 /** html lang of each display language (hreflang may carry a region). */
 export const DISPLAY_HTML_LANG: Record<DisplayLang, string> = { de: "de", es: "es", fr: "fr", hr: "hr", pl: "pl" };

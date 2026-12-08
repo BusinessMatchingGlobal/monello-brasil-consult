@@ -25,10 +25,12 @@ export async function renderPage(): Promise<{ html: string; head: string; title:
   const container = oldContainer.cloneNode(false) as HTMLElement;
   oldContainer.replaceWith(container);
 
+  // Loaded before rendering so labels read synchronously from the catalogue are already translated.
+  const translated = await loadCatalogue(window.location.pathname);
   root = createRoot(container);
   root.render(<App />);
   await new Promise((resolve) => setTimeout(resolve, 150));
-  if (await loadCatalogue(window.location.pathname)) {
+  if (translated) {
     translateSubtree(container);
     translateHead(document);
   }

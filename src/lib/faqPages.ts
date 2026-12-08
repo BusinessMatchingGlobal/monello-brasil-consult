@@ -23,7 +23,7 @@ export const FAQ_LABELS: Record<SiteLang, string> = {
   pl: "Najczęściej zadawane pytania",
 };
 
-export const FAQ_HREFLANG: Record<SiteLang, string> = { en: "en", it: "it", pt: "pt-BR", de: "de", es: "es", fr: "fr", hr: "hr-HR", pl: "pl-PL" };
+export const FAQ_HREFLANG: Record<SiteLang, string> = { en: "en", it: "it", pt: "pt-BR", de: "de", es: "es", fr: "fr", hr: "hr-HR", pl: "pl" };
 
 /** Site language of an FAQ URL, or null when the path is not one of the FAQ pages. */
 export function faqLangForPath(pathname: string): SiteLang | null {

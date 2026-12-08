@@ -3,7 +3,7 @@ import path from "node:path";
 import type { Plugin } from "vite";
 import { DISPLAY_LANGS, LANGS, SITE, displayBrPath, displayEuPath, localizedPath, publicRoutes, routePath } from "./routes";
 
-const HREFLANG: Record<string, string> = { en: "en", it: "it", pt: "pt-BR", de: "de", es: "es", fr: "fr", hr: "hr-HR", pl: "pl-PL" };
+const HREFLANG: Record<string, string> = { en: "en", it: "it", pt: "pt-BR", de: "de", es: "es", fr: "fr", hr: "hr-HR", pl: "pl" };
 
 export function buildSitemap(): string {
   const entries: string[] = [];

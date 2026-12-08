@@ -1,3 +1,4 @@
+import { isFullEdition } from "@/lib/displayLang";
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -15,7 +16,7 @@ export const NEWSLETTER_COPY = {
     last: "Nazwisko",
     email: "Adres e-mail",
     cta: "Zapisz się",
-    consent: "Wyrażam zgodę na otrzymywanie newslettera i potwierdzam znajomość",
+    consent: "Wyrażam zgodę na otrzymywanie newslettera i potwierdzam znajomość ",
     privacy: "polityki prywatności",
     success: "Prosimy sprawdzić pocztę i potwierdzić zapis. Wiadomość może trafić do folderu Spam lub Oferty.",
     invalid: "Prosimy podać imię, nazwisko i poprawny adres e-mail.",
@@ -157,7 +158,7 @@ export function NewsletterSignup({ source = "Article footer newsletter" }: Props
             />
             <span>
               {c.consent}
-              {siteLang === "pl" || (siteLang === "hr" && lang === "it") ? " " : null}
+              {isFullEdition(siteLang) && lang === "it" ? " " : null}
               <Link to="/privacy" className="underline hover:text-background">{c.privacy}</Link>.
             </span>
           </label>
