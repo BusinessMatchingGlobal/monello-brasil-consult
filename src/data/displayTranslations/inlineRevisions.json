@@ -20,6 +20,11 @@
         "Le ",
         "Check-up Europa",
         " est un service payant, faisant l’objet d’un devis écrit."
+      ],
+      "pl": [
+        "Usługa ",
+        "Check-up Europa",
+        " jest płatna. Jej wycenę przedstawiamy na piśmie."
       ]
     }
   },
@@ -40,6 +45,10 @@
       "fr": [
         "Ou, comme nous le disons à nos clients : ",
         "une solution sur le papier n’est pas un couloir."
+      ],
+      "pl": [
+        "Jak mówimy naszym klientom, ",
+        "rozwiązanie na papierze samo nie otwiera drogi na rynek."
       ]
     }
   },
@@ -60,6 +69,10 @@
       "fr": [
         "Émission.",
         " Le billet est émis après encaissement effectif des montants et envoyé par e-mail. Un virement SEPA est généralement crédité le jour même ou le jour ouvrable suivant ; en cas de paiement depuis le Brésil via une plateforme de transfert, après un virement Pix ou TED, le crédit est quasi immédiat. Une fois l'offre confirmée, veuillez effectuer le paiement sans délai, en tenant compte des week-ends et des jours fériés."
+      ],
+      "pl": [
+        "Wystawienie biletu.",
+        " Bilet wystawiamy po zaksięgowaniu wpłaty i wysyłamy pocztą elektroniczną. Przelew SEPA zwykle dociera tego samego lub następnego dnia roboczego. Przy płatności z Brazylii za pośrednictwem platformy przekazów międzynarodowych środki są księgowane niemal natychmiast po wykonaniu przelewu Pix lub TED. Po przyjęciu oferty prosimy niezwłocznie zlecić płatność, uwzględniając weekendy i święta."
       ]
     }
   },
@@ -92,6 +105,13 @@
         ". Si vous avez déjà identifié un partenaire et que vous devez déterminer comment acheminer la marchandise, consultez la rubrique ",
         "Import/Export Intelligence",
         "."
+      ],
+      "pl": [
+        "Chcą Państwo sprawdzić, czy istnieje rynek na Państwa produkt? Warto zacząć od usługi ",
+        "Business Intelligence",
+        ". Mają już Państwo partnera i chcą ustalić, jak dostarczyć towar? Pomocna będzie usługa ",
+        "Import/Export Intelligence",
+        "."
       ]
     }
   },
@@ -116,6 +136,11 @@
         "Mais la doctrine brésilienne ajoute au proverbe un astérisque qui vaut tout un contrat : « ",
         "o combinado não sai caro » — « à condition que ce soit convenu correctement",
         " ». Tout accord signé n’a pas forcément valeur de contrat : un accord n’a de force que s’il respecte la bonne foi, l’équilibre entre les parties et la loi. Les clauses qui font peser tous les risques sur une seule partie, ou qui font renoncer à des droits inaliénables, ne constituent pas des accords : ce ne sont que des morceaux de papier portant une signature — et le jour où vous en aurez besoin, un juge les annulera. Pour être vraiment clair, un accord international doit également être licite à deux égards : dans l’ordre juridique de la partie qui l’initie et dans celui de la partie qui l’accueille."
+      ],
+      "pl": [
+        "Brazylijska doktryna prawa dodaje do tego przysłowia zastrzeżenie, które mogłoby wypełnić całą umowę: ",
+        "o combinado não sai caro — desde que combinado direito",
+        ". Uzgodnione warunki nie okażą się zbyt kosztowne, o ile zostały jasno ustalone. Sam podpis nie przesądza o skuteczności porozumienia. Musi ono być zgodne z prawem, respektować zasadę dobrej wiary i zachowywać równowagę między stronami. Klauzule, które przerzucają całe ryzyko na jedną stronę lub przewidują zrzeczenie się niezbywalnych praw, pozostają na papierze. Kiedy trzeba będzie je wyegzekwować, sąd je unieważni. Aby międzynarodowa umowa była rzeczywiście jasna, musi też być zgodna z prawem w obu porządkach prawnych – kraju pochodzenia i kraju docelowego."
       ]
     }
   },
@@ -148,6 +173,13 @@
         " ». Les Brésiliens ont forgé, dans le même esprit, une formule presque comptable : « ",
         "o combinado não sai caro",
         " » — ce qui a été clairement convenu ne sera jamais trop cher. Deux langues, une seule intuition — avec une nuance qui les distingue et les complète : l’Italien privilégie la relation durable, le Brésilien privilégie la facture qui n’arrive pas. Ensemble, elles disent tout : des accords clairs protègent l’amitié et le portefeuille. Lorsque deux cultures aboutissent au même proverbe par des chemins différents, c’est généralement parce qu’elles ont payé le même prix pour l’apprendre."
+      ],
+      "pl": [
+        "Włosi od wieków mówią: ",
+        "patti chiari, amicizia lunga",
+        ". Jasne zasady sprzyjają trwałej przyjaźni. Brazylijczycy tę samą myśl ujmują niemal jak rachunek: ",
+        "o combinado não sai caro",
+        " – to, co jasno uzgodnione, nigdy nie okaże się zbyt drogie. Dwa języki wyrażają tę samą myśl, lecz każdy wydobywa inny jej aspekt. Włosi zwracają uwagę na trwałość relacji, Brazylijczycy na niespodziewany rachunek, który dzięki umowie nigdy nie nadejdzie. Razem ujmują rzecz w całości. Jasne ustalenia chronią i przyjaźń, i portfel. Gdy dwie kultury różnymi drogami dochodzą do tego samego przysłowia, zwykle dlatego, że obie zapłaciły taką samą cenę za tę lekcję."
       ]
     }
   },
@@ -168,6 +200,10 @@
       "fr": [
         "Fiscalité et implantation",
         " — quel État, quel régime, quelles aides."
+      ],
+      "pl": [
+        "Podatki i lokalizacja",
+        " – wybór stanu, systemu opodatkowania i dostępnych zachęt."
       ]
     }
   },
@@ -192,6 +228,11 @@
         "Nous ne commencerons pas par vous remettre une liste d’importateurs tirée d’une base de données. Nous commencerons par un « ",
         "Brazil Check-up",
         " » : des données commerciales actualisées sur les produits de votre client (flux d’importation, prix, provenance des concurrents, États où la demande est réellement présente), analysées à la lumière des capacités de votre client. Si, à l’heure actuelle, le Brésil n’est pas une option rentable, vous recevrez cette réponse par écrit, et votre client évitera de payer pour le découvrir à ses dépens."
+      ],
+      "pl": [
+        "Zamiast wręczać Państwu listę importerów pobraną z bazy danych, zaczynamy od usługi ",
+        "Brazil Check-up",
+        ". Zestawiamy aktualne dane handlowe dotyczące produktów Państwa klienta z jego rzeczywistymi możliwościami. Analizujemy przepływy importowe, ceny, kraje pochodzenia konkurentów i brazylijskie stany, w których faktycznie istnieje popyt. Jeśli wejście do Brazylii jest dziś nieopłacalne, otrzymają Państwo ten wniosek na piśmie, a klient uniknie kosztów sprawdzania tego na własnej skórze."
       ]
     }
   },
@@ -212,6 +253,10 @@
       "fr": [
         "Propriété intellectuelle au-delà des marques et des brevets",
         " — habillage commercial, savoir-faire et formules, licences, noms de domaine et enregistrements au nom d’autres entités."
+      ],
+      "pl": [
+        "Własność intelektualna poza znakami towarowymi i patentami",
+        " – charakterystyczny wygląd produktu lub opakowania (trade dress), know-how i receptury, licencje, nazwy domen oraz prawa zarejestrowane na inne podmioty."
       ]
     }
   },
@@ -232,6 +277,10 @@
       "fr": [
         "Droit des sociétés et vérifications préalables",
         " sur les partenaires envisagés, y compris leurs associés, administrateurs et dirigeants."
+      ],
+      "pl": [
+        "Prawo spółek i badanie due diligence",
+        " – weryfikacja kontrahentów, w tym ich wspólników, członków organów zarządzających i kadry kierowniczej."
       ]
     }
   },
@@ -252,6 +301,10 @@
       "fr": [
         "Le marché",
         " — demande réelle, concurrents, niveaux de prix et structure de distribution."
+      ],
+      "pl": [
+        "Rynek",
+        " – rzeczywisty popyt, konkurenci, poziom cen i struktura dystrybucji."
       ]
     }
   },
@@ -276,6 +329,11 @@
         "C’est la question par laquelle nous partons, et presque personne ne la pose avant d’avoir déjà décidé de la réponse. Dans certains cas, au lieu d’exporter directement, il est plus avantageux de produire sous licence sur place. Ceux qui produisent sous licence vivent de contrats : la différence entre une licence valable à Milan et une autre valable également à Belo Horizonte réside dans la double légalité, qui est au cœur de ",
         "notre phase zéro",
         "."
+      ],
+      "pl": [
+        "Od tego pytania zaczynamy. Mało kto zadaje je sobie, zanim sam przesądzi o odpowiedzi. Niekiedy zamiast bezpośredniego eksportu bardziej opłaca się produkcja na miejscu na licencji. Dla producenta działającego na licencji podstawą działalności są umowy. O tym, czy licencja skuteczna w Mediolanie będzie równie skuteczna w Belo Horizonte, decyduje jej zgodność z prawem obu krajów. To sedno ",
+        "naszego etapu wstępnego",
+        "."
       ]
     }
   },
@@ -296,6 +354,10 @@
       "fr": [
         "Si le paiement est effectué depuis le Brésil",
         ", le montant demeure en euros, mais vous pouvez connaître exactement son équivalent en reais avant de valider quoi que ce soit. Sur les plateformes de change et de virement international, vous saisissez le montant en euros et le système affiche le total en reais, toutes charges comprises : taux de change appliqué, frais de la plateforme et IOF. Il s’agit du montant définitif qui sera débité de votre compte, et non d’une estimation — vous pouvez ainsi évaluer notre offre en monnaie nationale, avec un montant fixe, avant de vous engager."
+      ],
+      "pl": [
+        "Płatność z Brazylii.",
+        " Kwotę podajemy w euro, ale jeszcze przed przyjęciem oferty mogą Państwo dokładnie sprawdzić jej równowartość w realach. Na platformie wymiany walut i przekazów międzynarodowych wystarczy wpisać kwotę w euro. System pokaże pełną kwotę w realach, uwzględniając kurs wymiany, opłaty platformy i brazylijski podatek od operacji finansowych (IOF). To dokładna suma, która zostanie pobrana z Państwa rachunku. Jeszcze przed podjęciem zobowiązania mogą więc Państwo ocenić ofertę na podstawie ostatecznej ceny w walucie krajowej."
       ]
     }
   },
@@ -316,6 +378,10 @@
       "fr": [
         "Qui émet les billets ?",
         " Tous les billets sont émis par une agence de voyages dûment agréée en Italie, détenue par CAVALLINODIECI S.r.l., qui opère sous la marque Calliphora Travel depuis 2004."
+      ],
+      "pl": [
+        "Kto wystawia bilety?",
+        " Wszystkie bilety wystawia biuro podróży posiadające wymagane we Włoszech uprawnienia. Należy ono do spółki CAVALLINODIECI S.r.l., która od 2004 r. działa pod marką Calliphora Travel."
       ]
     }
   },
@@ -348,6 +414,13 @@
         " ». Les Italiens expriment la même idée depuis des siècles, en mettant l’accent sur la relation : « ",
         "patti chiari, amicizia lunga",
         " » — des accords clairs, une amitié durable. Deux langues, une seule intuition, et une différence révélatrice : le proverbe brésilien s’intéresse à la facture, l’italien s’intéresse à la relation. Ensemble, ils expriment une vérité : un accord clair protège l’amitié et le portefeuille. Lorsque deux cultures parviennent au même proverbe par des chemins différents, c’est généralement parce qu’elles ont payé le même prix pour l’apprendre."
+      ],
+      "pl": [
+        "Brazylijczycy ujmują tę zasadę niemal jak rachunek: ",
+        "o combinado não sai caro",
+        ". Jeśli warunki są z góry jasne, rachunek nie okaże się zbyt wysoki. Włosi od wieków mówią to samo, lecz zwracają uwagę na relację: ",
+        "patti chiari, amicizia lunga",
+        " – jasne zasady sprzyjają trwałej przyjaźni. Dwa języki wyrażają tę samą myśl, lecz każdy wydobywa inny jej aspekt. Brazylijskie przysłowie przypomina o rachunku, włoskie o relacji. Razem ujmują rzecz w całości. Jasne ustalenia chronią i przyjaźń, i portfel. Gdy dwie kultury różnymi drogami dochodzą do tego samego przysłowia, zwykle dlatego, że obie zapłaciły taką samą cenę za tę lekcję."
       ]
     }
   },
@@ -372,6 +445,11 @@
         "Toutefois, la doctrine brésilienne ajoute au proverbe une mise en garde qui vaut tout un contrat : ",
         "ce qui est convenu ne coûte pas cher — à condition d’être convenu correctement",
         ". Tout accord signé n’a pas nécessairement de valeur : un accord n’a de force qu’à condition de respecter la bonne foi, l’équilibre entre les parties et la loi. Les clauses qui font peser tout le risque sur une seule partie, ou qui renoncent à des droits inaliénables, ne constituent pas un accord : ce ne sont que des morceaux de papier portant une signature — et, le jour où cela comptera, un juge les annulera. Un accord international, pour être tout à fait clair, doit être licite à deux égards : dans le pays d’origine comme dans le pays de destination."
+      ],
+      "pl": [
+        "Brazylijska doktryna prawa dodaje do tego przysłowia zastrzeżenie, które mogłoby wypełnić całą umowę: ",
+        "o combinado não sai caro — desde que combinado direito",
+        ". Uzgodnione warunki nie okażą się zbyt kosztowne, o ile zostały jasno ustalone. Sam podpis nie przesądza o skuteczności porozumienia. Musi ono być zgodne z prawem, respektować zasadę dobrej wiary i zachowywać równowagę między stronami. Klauzule, które przerzucają całe ryzyko na jedną stronę lub przewidują zrzeczenie się niezbywalnych praw, pozostają na papierze. Kiedy trzeba będzie je wyegzekwować, sąd je unieważni. Aby międzynarodowa umowa była rzeczywiście jasna, musi też być zgodna z prawem w obu porządkach prawnych – kraju pochodzenia i kraju docelowego."
       ]
     }
   },
@@ -392,6 +470,10 @@
       "fr": [
         "Droit des sociétés et due diligence",
         " — concernant les contreparties, y compris les associés, les gérants et les administrateurs."
+      ],
+      "pl": [
+        "Prawo spółek i badanie due diligence",
+        " – weryfikacja kontrahentów, w tym ich wspólników, członków organów zarządzających i kadry kierowniczej."
       ]
     }
   },
@@ -412,6 +494,10 @@
       "fr": [
         "Le marché",
         " : demande réelle, concurrents, niveaux de prix et structure de distribution."
+      ],
+      "pl": [
+        "Rynek",
+        " – rzeczywisty popyt, konkurenci, poziom cen i struktura dystrybucji."
       ]
     }
   },
@@ -432,6 +518,10 @@
       "fr": [
         "Propriété intellectuelle au-delà des marques et des brevets",
         " : habillage commercial, savoir-faire et formules, licences, noms de domaine et enregistrements au nom de tiers."
+      ],
+      "pl": [
+        "Własność intelektualna poza znakami towarowymi i patentami",
+        " – charakterystyczny wygląd produktu lub opakowania (trade dress), know-how i receptury, licencje, nazwy domen oraz prawa zarejestrowane na inne podmioty."
       ]
     }
   },
@@ -452,6 +542,10 @@
       "fr": [
         "Réglementation et douanes",
         " — normes techniques européennes, classification et tarifs."
+      ],
+      "pl": [
+        "Przepisy i cła",
+        " – europejskie normy techniczne, klasyfikacja taryfowa i stawki celne."
       ]
     }
   },
@@ -476,6 +570,11 @@
         "Nous ne commençons pas par vous remettre une liste d’importateurs tirée d’une base de données. Nous commençons par un « ",
         "Check-up Europe",
         " » : des données commerciales actualisées sur les produits de votre client (flux d’importation, prix, origine des concurrents, pays où la demande est réellement présente), analysées à la lumière des capacités de votre client. Si le marché européen ne présente pas d’intérêt pour le moment, vous recevrez cette réponse par écrit, et votre client évitera ainsi de payer pour le découvrir à ses dépens."
+      ],
+      "pl": [
+        "Zamiast wręczać Państwu listę importerów pobraną z bazy danych, zaczynamy od usługi ",
+        "Check-up Europa",
+        ". Zestawiamy aktualne dane handlowe dotyczące produktów Państwa klienta z jego rzeczywistymi możliwościami. Analizujemy przepływy importowe, ceny, kraje pochodzenia konkurentów i kraje europejskie, w których faktycznie istnieje popyt. Jeśli wejście do Europy jest dziś nieopłacalne, otrzymają Państwo ten wniosek na piśmie, a klient uniknie kosztów sprawdzania tego na własnej skórze."
       ]
     }
   },
@@ -496,6 +595,10 @@
       "fr": [
         "Fiscalité et localisation",
         " — quel pays, quel régime, quelles aides."
+      ],
+      "pl": [
+        "Podatki i lokalizacja",
+        " – wybór kraju, systemu opodatkowania i dostępnych zachęt."
       ]
     }
   },
@@ -520,6 +623,11 @@
         "Chez Business Matching Global, nous partons d’un principe simple : le Brésil ne récompense pas les entreprises qui exportent des produits. Il récompense celles qui transfèrent un ",
         "savoir-faire",
         "."
+      ],
+      "pl": [
+        "W Business Matching Global wychodzimy z prostego założenia. Sam eksport produktów nie wystarcza, by odnieść sukces w Brazylii. Udaje się to firmom, które potrafią przenieść na ten rynek swoją ",
+        "metodę działania",
+        "."
       ]
     }
   },
@@ -540,6 +648,10 @@
       "fr": [
         "L’accord UE-Mercosur n’est plus une hypothèse.",
         " Après vingt-cinq ans de négociations, le volet commercial est entré en application provisoire le 1er mai 2026. Les droits de douane sur un large éventail de produits industriels, de machines, de vins et de produits alimentaires européens seront progressivement réduits au cours des prochaines années. Pour les catégories qui étaient auparavant soumises à des droits d’importation compris entre 20 et 35 %, il ne s’agit pas d’une amélioration progressive, mais d’un véritable bouleversement."
+      ],
+      "pl": [
+        "Umowa między Unią Europejską a Mercosurem stała się faktem.",
+        " Po 25 latach negocjacji 1 maja 2026 r. rozpoczęło się tymczasowe stosowanie jej części handlowej. W kolejnych latach stopniowo będą obniżane cła na wiele europejskich wyrobów przemysłowych, maszyn, win i produktów spożywczych. W kategoriach obciążonych wcześniej cłami importowymi w wysokości 20–35% oznacza to zasadniczą zmianę warunków handlu."
       ]
     }
   },
@@ -560,6 +672,10 @@
       "fr": [
         "Transposer une méthode",
         ", c’est adapter votre façon de vendre à la manière dont le Brésil achète : choisir le bon modèle d’importation (importation directe, « importação por conta e ordem », « encomenda » ou un flux de fabrication sur commande), le bon État d’entrée, le bon régime fiscal et le bon partenaire local — avant même que le premier conteneur ne soit expédié."
+      ],
+      "pl": [
+        "Przeniesienie metody działania",
+        " oznacza dostosowanie sposobu sprzedaży do tego, jak kupują odbiorcy w Brazylii. Jeszcze przed wysyłką pierwszego kontenera trzeba wybrać odpowiedni model importu (import bezpośredni, import na rachunek i zlecenie nabywcy – importação por conta e ordem, import na zamówienie – importação por encomenda – lub produkcję według indywidualnego zamówienia), stan, przez który towar wjedzie do kraju, system opodatkowania i lokalnego partnera."
       ]
     }
   },
@@ -584,6 +700,11 @@
         "Nous avons synthétisé l’ensemble du cadre — l’accord UE-Mercosur expliqué tant du point de vue européen que brésilien, les aspects opérationnels au-delà des droits de douane, ainsi que les modèles d’importation alternatifs qui rendent l’entrée sur le marché viable pour les entreprises de taille moyenne — dans un ebook gratuit : ",
         "Exporter vers le Brésil",
         "."
+      ],
+      "pl": [
+        "W bezpłatnym e-booku zebraliśmy najważniejsze informacje o umowie UE–Mercosur z perspektywy europejskiej i brazylijskiej. Omawiamy w nim również praktyczne aspekty handlu wykraczające poza cła oraz alternatywne modele importu, dzięki którym średnie firmy mogą wejść na brazylijski rynek. Publikacja nosi tytuł ",
+        "Exporting to Brazil",
+        "."
       ]
     }
   },
@@ -604,6 +725,10 @@
       "fr": [
         "Exporter un produit",
         ", c’est expédier des marchandises, proposer un prix et espérer que le marché gère toute la complexité. C’est là que la plupart des premières tentatives échouent : stocks invendus, charges fiscales imprévues, distributeurs qui ne donnent plus de nouvelles."
+      ],
+      "pl": [
+        "Eksport produktu",
+        " polega na wysłaniu towaru, podaniu ceny i liczeniu na to, że ze wszystkimi komplikacjami poradzi sobie rynek. Na tym etapie większość pierwszych prób kończy się niepowodzeniem. Towar zalega w magazynie, pojawiają się nieprzewidziane obciążenia podatkowe, a dystrybutorzy przestają odpowiadać."
       ]
     }
   },
@@ -631,6 +756,12 @@
         "13/08/2026",
         " (mis à jour le ",
         "15/08/2026",
+        ")"
+      ],
+      "pl": [
+        "2026-08-13",
+        " (aktualizacja: ",
+        "2026-08-15",
         ")"
       ]
     }
