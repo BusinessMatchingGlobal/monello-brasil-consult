@@ -11,24 +11,24 @@ import type { Lang } from "./lang";
  *   /de/br/…              Brazil → Europe offer (mirrors /pt/…)
  *   /de/brasilexportacao  export services page (mirrors /brasilexportacao)
  */
-export type DisplayLang = "de" | "es" | "fr" | "hr";
+export type DisplayLang = "de" | "es" | "fr" | "hr" | "pl";
 export type SiteLang = Lang | DisplayLang;
 /** Only Croatian opts into the assistant hint; other editions retain their source language. */
 export function assistantUiLanguage(contentLang: Lang, display?: DisplayLang): Lang | "hr" {
   return display === "hr" ? "hr" : contentLang;
 }
-export const DISPLAY_LANGS: DisplayLang[] = ["de", "es", "fr", "hr"];
-export const SITE_LANGS: SiteLang[] = ["en", "it", "pt", "de", "es", "fr", "hr"];
+export const DISPLAY_LANGS: DisplayLang[] = ["de", "es", "fr", "hr", "pl"];
+export const SITE_LANGS: SiteLang[] = ["en", "it", "pt", "de", "es", "fr", "hr", "pl"];
 
 export const SITE_LANG_LABEL: Record<SiteLang, string> = {
-  en: "EN", it: "IT", pt: "PT-BR", de: "DE", es: "ES", fr: "FR", hr: "HR",
+  en: "EN", it: "IT", pt: "PT-BR", de: "DE", es: "ES", fr: "FR", hr: "HR", pl: "PL",
 };
 /** Full language names, shown as accessible labels in language switches. */
-export const SITE_LANG_NAME: Partial<Record<SiteLang, string>> = { hr: "Hrvatski" };
-export const DISPLAY_HREFLANG: Record<DisplayLang, string> = { de: "de", es: "es", fr: "fr", hr: "hr-HR" };
-export const DISPLAY_OG_LOCALE: Record<DisplayLang, string> = { de: "de_DE", es: "es_ES", fr: "fr_FR", hr: "hr_HR" };
+export const SITE_LANG_NAME: Partial<Record<SiteLang, string>> = { hr: "Hrvatski", pl: "Polski" };
+export const DISPLAY_HREFLANG: Record<DisplayLang, string> = { de: "de", es: "es", fr: "fr", hr: "hr-HR", pl: "pl-PL" };
+export const DISPLAY_OG_LOCALE: Record<DisplayLang, string> = { de: "de_DE", es: "es_ES", fr: "fr_FR", hr: "hr_HR", pl: "pl_PL" };
 /** html lang of each display language (hreflang may carry a region). */
-export const DISPLAY_HTML_LANG: Record<DisplayLang, string> = { de: "de", es: "es", fr: "fr", hr: "hr" };
+export const DISPLAY_HTML_LANG: Record<DisplayLang, string> = { de: "de", es: "es", fr: "fr", hr: "hr", pl: "pl" };
 
 const EXPORT_PATH = "/brasilexportacao";
 

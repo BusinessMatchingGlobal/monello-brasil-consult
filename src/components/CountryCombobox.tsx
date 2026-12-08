@@ -69,7 +69,7 @@ export function CountryCombobox({
         <Command
           filter={(itemValue, search) => {
             if (!search) return 1;
-            return (display === "hr"
+            return (display === "hr" || display === "pl"
               ? normalizeSearch(itemValue).includes(normalizeSearch(search))
               : itemValue.toLowerCase().includes(search.toLowerCase())) ? 1 : 0;
           }}

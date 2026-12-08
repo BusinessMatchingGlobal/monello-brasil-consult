@@ -16,11 +16,21 @@ import type { TemplateEntry } from './registry.ts'
 interface Props {
   firstName?: string
   confirmUrl?: string
-  language?: 'it' | 'en' | 'pt'
+  language?: 'it' | 'en' | 'pt' | 'pl'
   newsletterName?: string
 }
 
 const strings = {
+  pl: {
+    preview: (nl: string) => `Potwierdź zapis na newsletter ${nl}`,
+    heading: 'Potwierdź zapis na newsletter',
+    hi: (_name: string) => 'Dzień dobry,',
+    intro: (nl: string) => `dziękujemy za zainteresowanie newsletterem ${nl} firmy Business Matching Global. Aby potwierdzić adres e-mail i rozpocząć subskrypcję, prosimy kliknąć poniższy przycisk.`,
+    cta: 'Potwierdź zapis',
+    fallback: 'Jeśli przycisk nie działa, prosimy skopiować poniższy link do przeglądarki.',
+    ignore: 'Jeśli ta wiadomość trafiła do Państwa przez pomyłkę, prosimy ją zignorować.',
+    signature: 'Business Matching Global',
+  },
   it: {
     preview: (nl: string) => `Conferma la tua iscrizione alla newsletter ${nl}`,
     heading: 'Conferma la tua iscrizione',
@@ -84,7 +94,7 @@ const Email = ({ firstName = '', confirmUrl = '#', language = 'it', newsletterNa
 export const template = {
   component: Email,
   subject: (data: Props) => {
-    const s = strings[(data?.language as 'it' | 'en' | 'pt') ?? 'it'] ?? strings.it
+    const s = strings[(data?.language as 'it' | 'en' | 'pt' | 'pl') ?? 'it'] ?? strings.it
     return s.preview(data?.newsletterName ?? '#CustoBrasil')
   },
   displayName: 'Newsletter — double opt-in confirmation',

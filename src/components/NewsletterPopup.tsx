@@ -27,7 +27,7 @@ type NewsletterPopupProps = {
   source?: string;
 };
 
-const copy: Record<Lang, {
+const copy: Record<Lang | "pl", {
   title: string;
   description: string;
   firstName: string;
@@ -42,6 +42,21 @@ const copy: Record<Lang, {
   consentRequired: string;
   error: string;
 }> = {
+  pl: {
+    title: "Zapisz się na newsletter #CustoBrasil",
+    description: "Prosimy podać dane, aby otrzymywać wiadomości i analizy dotyczące Brazylii.",
+    firstName: "Imię",
+    lastName: "Nazwisko",
+    email: "Służbowy adres e-mail",
+    consent: "Wyrażam zgodę na otrzymywanie informacji i newslettera Business Matching Global oraz potwierdzam znajomość",
+    privacy: "polityki prywatności",
+    submit: "Zapisz się",
+    successTitle: "Sprawdź pocztę",
+    successBody: "Aby potwierdzić zapis, prosimy kliknąć w link przesłany e-mailem. Warto sprawdzić również folder Spam lub Oferty.",
+    invalid: "Prosimy podać imię, nazwisko i poprawny adres e-mail.",
+    consentRequired: "Aby zapisać się na newsletter, prosimy zaznaczyć pole zgody.",
+    error: "Nie udało się wysłać zgłoszenia. Prosimy spróbować ponownie za chwilę.",
+  },
   it: {
     title: "Iscriviti alla newsletter #CustoBrasil",
     description: "Lascia i tuoi dati per ricevere aggiornamenti e approfondimenti sul Brasile.",
@@ -95,7 +110,7 @@ function isValidEmail(value: string) {
 
 export function NewsletterPopup({ open, onOpenChange, prefill, source = "Newsletter popup" }: NewsletterPopupProps) {
   const { lang, siteLang } = useT();
-  const c = copy[lang];
+  const c = copy[siteLang === "pl" ? "pl" : lang];
   const [firstName, setFirstName] = useState(prefill?.firstName ?? "");
   const [lastName, setLastName] = useState(prefill?.lastName ?? "");
   const [email, setEmail] = useState(prefill?.email ?? "");
@@ -134,7 +149,7 @@ export function NewsletterPopup({ open, onOpenChange, prefill, source = "Newslet
           firstName: cleanFirstName,
           lastName: cleanLastName,
           email: cleanEmail,
-          language: lang,
+          language: siteLang === "pl" ? "pl" : lang,
           source,
           consent: true,
         },
@@ -186,7 +201,7 @@ export function NewsletterPopup({ open, onOpenChange, prefill, source = "Newslet
                 <Checkbox checked={consent} onCheckedChange={(value) => setConsent(value === true)} className="mt-0.5" />
                 <span>
                   {c.consent}
-                  {siteLang === "hr" && lang === "it" ? " " : null}
+                  {siteLang === "pl" || (siteLang === "hr" && lang === "it") ? " " : null}
                   <Link to="/privacy" className="text-primary underline underline-offset-4">
                     {c.privacy}
                   </Link>

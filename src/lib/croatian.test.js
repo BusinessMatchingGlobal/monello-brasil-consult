@@ -54,8 +54,8 @@ describe("Croatian display language", () => {
   test("switches offer HR where published", () => {
     expect(availablePageLanguages("/hr/cesto-postavljana-pitanja")).toContain("hr");
     expect(availablePageLanguages("/brasilexportacao")).toContain("hr");
-    expect(availablePageLanguages("/pt/before-you-choose")).toEqual(["pt", "hr"]);
-    expect(availablePageLanguages("/hr/br/before-you-choose")).toEqual(["pt", "hr"]);
+    expect(availablePageLanguages("/pt/before-you-choose")).toEqual(["pt", "hr", "pl"]);
+    expect(availablePageLanguages("/hr/br/before-you-choose")).toEqual(["pt", "hr", "pl"]);
   });
   test("translated export page canonical is self-referential", () => {
     expect(canonicalUrl("/brasilexportacao", SITE, "/brasilexportacao", `${SITE}/brasilexportacao`, "hr")).toBe(`${SITE}/hr/brasilexportacao`);

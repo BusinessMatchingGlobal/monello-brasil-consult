@@ -1,5 +1,5 @@
 import hr from "@/data/displayTranslations/hr.json";
-import { sourceKey } from "./pageTranslator";
+import { lookup, sourceKey } from "./pageTranslator";
 import type { Country } from "./countries";
 import type { Airport } from "./airports";
 
@@ -7,12 +7,14 @@ const croatianCatalogue: Record<string, string> = hr;
 
 /** Use supplied Croatian text synchronously for controls and stateful metadata. */
 export function displayText(source: string, display?: string | null) {
+  if (display === "pl") return lookup(source) ?? source;
   return display === "hr"
     ? croatianCatalogue[sourceKey(source.replace(/\s+/g, " ").trim())] ?? source
     : source;
 }
 
 export function countryDisplayName(country: Country, display?: string | null) {
+  if (display === "pl") return polishRegionNames?.of(country.code) ?? country.name;
   if (display !== "hr") return country.name;
   for (const alias of country.name.split(" / ")) {
     const known = croatianCatalogue[sourceKey(alias)];
@@ -22,7 +24,7 @@ export function countryDisplayName(country: Country, display?: string | null) {
 }
 
 export function countrySearchValue(country: Country, display?: string | null) {
-  return display === "hr"
+  return display === "hr" || display === "pl"
     ? `${country.code} ${countryDisplayName(country, display)} ${country.name}`
     : `${country.code} ${country.name}`;
 }
@@ -80,6 +82,10 @@ const AIRPORT_COUNTRY_REGION_CODES: Record<string, string> = {
   "Namibia": "NA",
 };
 
+const polishRegionNames = typeof Intl.DisplayNames === "function"
+  ? new Intl.DisplayNames(["pl"], { type: "region", fallback: "none" })
+  : undefined;
+
 let croatianRegionNames: Intl.DisplayNames | null | undefined;
 
 function croatianRegionName(code: string) {
@@ -96,6 +102,10 @@ function croatianRegionName(code: string) {
 
 /** Country shown beside an airport; only Croatian changes, other locales keep the source label. */
 export function airportCountryDisplayName(country: string, display?: string | null) {
+  if (display === "pl") {
+    const code = AIRPORT_COUNTRY_REGION_CODES[country];
+    return (code && polishRegionNames?.of(code)) || displayText(AIRPORT_COUNTRY_CATALOGUE_ALIASES[country] ?? country, display);
+  }
   if (display !== "hr") return country;
   const alias = AIRPORT_COUNTRY_CATALOGUE_ALIASES[country];
   if (alias) return displayText(alias, display);
@@ -111,7 +121,7 @@ export function airportRegionLabel(airport: Airport, display?: string | null) {
 }
 
 export function airportDisplayLabel(airport: Airport, display?: string | null) {
-  if (airport.isCity) return `${display === "hr" ? "Zračne luke na području" : "Aeroporti Area"} ${airport.city}`;
+  if (airport.isCity) return `${display === "hr" ? "Zračne luke na području" : display === "pl" ? "Lotniska w okolicy" : "Aeroporti Area"} ${airport.city}`;
   if (airport.city && airport.uf) return `${airport.city} (${airport.uf}) — ${airport.name}`;
   if (airport.city && airport.country) return `${airport.city} (${airportCountryDisplayName(airport.country, display)}) — ${airport.name}`;
   return airport.name;

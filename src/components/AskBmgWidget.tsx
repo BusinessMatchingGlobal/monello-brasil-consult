@@ -48,6 +48,30 @@ const copy = {
     topicConsentRequired: "Please tick the consent box to continue.",
     topicInvalidEmail: "Please enter a valid email address.",
   },
+  pl: {
+    launcher: "Zapytaj BMG",
+    title: "Zapytaj BMG",
+    subtitle: "Asystent AI odpowiada na podstawie opublikowanych analiz i poradników BMG.",
+    placeholder: "Zadaj pytanie o handel między Brazylią a Europą…",
+    starters: ["Co się stało z siecią Casas Bahia?", "Jak rozporządzenie EUDR wpływa na eksporterów?", "Jakie usługi oferuje BMG?"],
+    thinking: "Szukamy odpowiedzi w publikacjach BMG…",
+    error: "Nie udało się uzyskać odpowiedzi. Prosimy spróbować ponownie za chwilę.",
+    rateLimit: "Usługa jest chwilowo niedostępna. Prosimy spróbować ponownie później.",
+    tooLong: "Pytanie może mieć maksymalnie 500 znaków.",
+    sources: "Źródła",
+    cta: "Jak to wygląda w Państwa przypadku? Prosimy o kontakt",
+    close: "Zamknij czat",
+    send: "Wyślij pytanie",
+    service: "Zapytaj BMG – dalsza konsultacja",
+    topicTitle: "Czy mamy opracować ten temat? Prosimy podać adres e-mail, a powiadomimy Państwa o publikacji analizy.",
+    topicEmail: "Adres e-mail",
+    topicConsent: "Wyrażam zgodę na kontakt w tej sprawie oraz na otrzymywanie newslettera BMG",
+    topicPrivacy: "Polityka prywatności",
+    topicSubmit: "Zgłoś temat",
+    topicThanks: "Dziękujemy za zgłoszenie tematu. Jeśli potwierdzenie zapisu jest potrzebne, prosimy skorzystać z linku przesłanego e-mailem.",
+    topicConsentRequired: "Aby przejść dalej, prosimy zaznaczyć pole zgody.",
+    topicInvalidEmail: "Prosimy podać poprawny adres e-mail.",
+  },
   it: {
     launcher: "Ask BMG",
     title: "Ask BMG",
@@ -112,7 +136,7 @@ const copy = {
   },
 } as const;
 
-type TopicCopy = (typeof copy)["en"];
+type TopicCopy = (typeof copy)[keyof typeof copy];
 
 function TopicRequestForm({ c, question, lang }: { c: TopicCopy; question: string; lang: string }) {
   const { display } = useT();
@@ -170,7 +194,7 @@ function TopicRequestForm({ c, question, lang }: { c: TopicCopy; question: strin
         />
         <span>
           {c.topicConsent} —{" "}
-          <a href={display === "hr" ? "/hr/privacy" : "/privacy"} target="_blank" rel="noopener noreferrer" className="underline">
+          <a href={display === "hr" || display === "pl" ? `/${display}/privacy` : "/privacy"} target="_blank" rel="noopener noreferrer" className="underline">
             {c.topicPrivacy}
           </a>
         </span>
@@ -189,7 +213,7 @@ function TopicRequestForm({ c, question, lang }: { c: TopicCopy; question: strin
 
 export function AskBmgWidget() {
   const { lang, display } = useT();
-  const c = copy[lang] ?? copy.en;
+  const c = copy[display === "pl" ? "pl" : lang] ?? copy.en;
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -216,7 +240,7 @@ export function AskBmgWidget() {
     setLoading(true);
     try {
       const { data, error: fnError } = await supabase.functions.invoke("ask-bmg", {
-        body: { question: q, uiLanguage: assistantUiLanguage(lang, display), history },
+        body: { question: q, uiLanguage: display === "pl" ? "pl" : assistantUiLanguage(lang, display), history },
       });
       if (fnError) throw fnError;
       if (data?.error) {
@@ -330,7 +354,7 @@ export function AskBmgWidget() {
                   </div>
                 )}
                 {t.role === "assistant" && !t.covered && t.question && (
-                  <TopicRequestForm c={c as TopicCopy} question={t.question} lang={lang} />
+                  <TopicRequestForm c={c} question={t.question} lang={display === "pl" ? "pl" : lang} />
                 )}
                 {t.role === "assistant" && t.covered && (
                   <button

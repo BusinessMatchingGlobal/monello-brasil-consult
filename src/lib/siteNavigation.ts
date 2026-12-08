@@ -51,10 +51,11 @@ export function getSiteNavigation(lang: Lang): SiteNavItem[] {
 }
 
 /** Languages with their own hosted Iubenda documents. */
-export type LegalDocumentLang = Exclude<SiteLang, "hr">;
+export type LegalDocumentLang = Exclude<SiteLang, "hr" | "pl">;
 /** Languages without hosted documents link another language's set, and say so beside the link. */
 export const LEGAL_FALLBACK: Partial<Record<SiteLang, { documents: LegalDocumentLang; note: string }>> = {
   hr: { documents: "en", note: "(na engleskom)" },
+  pl: { documents: "en", note: "(w języku angielskim)" },
 };
 
 /** Iubenda documents of site 4610183, one set per published language (IDs and term paths as issued by Iubenda). */

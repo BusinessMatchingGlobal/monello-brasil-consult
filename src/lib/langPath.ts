@@ -31,7 +31,7 @@ export function availablePageLanguages(pathname: string): SiteLang[] {
   if (faqLangForPath(pathname)) return [...SITE_LANGS];
   if (isExportServicesPath(pathname)) return ["pt", ...DISPLAY_LANGS];
   const rest = stripLangPrefix(pathname).toLowerCase();
-  if (rest === "/before-you-choose") return ["pt", "hr"];
+  if (rest === "/before-you-choose") return ["pt", "hr", "pl"];
   return rest === "/before-entrusting-brazil"
     ? ["en", "it", ...DISPLAY_LANGS]
     : ["en", "it", "pt", ...DISPLAY_LANGS];

@@ -23,7 +23,7 @@ export function isCalliphoraPath(path: string) {
 export const DEFAULT_OG_IMAGE = SITE + ogDefault.url;
 
 export function articleLanguage(lang: "en" | "it" | "pt", display?: DisplayLang | null) {
-  return display === "hr" ? DISPLAY_HREFLANG.hr : lang === "it" ? "it-IT" : lang === "pt" ? "pt-BR" : "en";
+  return display === "hr" || display === "pl" ? DISPLAY_HREFLANG[display] : lang === "it" ? "it-IT" : lang === "pt" ? "pt-BR" : "en";
 }
 
 
@@ -106,7 +106,7 @@ export function croatianArticlePath(path: string): string | null {
 }
 
 function displayAlternates(content: "it" | "pt", path: string) {
-  return DISPLAY_LANGS.map((d: DisplayLang) => ({ hreflang: DISPLAY_HREFLANG[d], href: SITE + displayPathFor(d, d === "hr" && croatianArticlePath(path) ? "it" : content, d === "hr" ? croatianArticlePath(path) ?? path : path) }));
+  return DISPLAY_LANGS.map((d: DisplayLang) => ({ hreflang: DISPLAY_HREFLANG[d], href: SITE + displayPathFor(d, (d === "hr" || d === "pl") && croatianArticlePath(path) ? "it" : content, d === "hr" || d === "pl" ? croatianArticlePath(path) ?? path : path) }));
 }
 
 /** These utility pages share the same subject across both source editions. */
@@ -120,8 +120,8 @@ export function utilityAlternates(path: string) {
 }
 
 export function canonicalUrl(path: string, base: string, localized: string, override?: string, display?: DisplayLang) {
-  const articlePath = display === "hr" ? croatianArticlePath(path) : null;
-  if (articlePath) return base + displayPathFor("hr", "it", articlePath);
+  const articlePath = display === "hr" || display === "pl" ? croatianArticlePath(path) : null;
+  if (articlePath && display) return base + displayPathFor(display, "it", articlePath);
   // The source export page's explicit Portuguese URL must not override a
   // translated display page's self-referential canonical.
   return display && path === "/brasilexportacao"
@@ -135,7 +135,7 @@ export function useCanonical(path: string, seo?: SEO) {
     const base = siteForPath(path);
     const localized = base === CALLIPHORA_SITE ? path : pathForLang(lang, path);
     const url = canonicalUrl(path, base, localized, seo?.url, display ?? undefined);
-    const article = getArticleByPath(display === "hr" ? croatianArticlePath(path) ?? path : path);
+    const article = getArticleByPath(display === "hr" || display === "pl" ? croatianArticlePath(path) ?? path : path);
     const previousRobots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]')?.getAttribute("content");
     if (seo?.robots) upsertMeta('meta[name="robots"]', "name", "robots", seo.robots);
 

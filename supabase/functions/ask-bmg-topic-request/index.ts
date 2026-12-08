@@ -33,7 +33,7 @@ Deno.serve(async (req) => {
 
   const question = String(payload?.question ?? "").trim().slice(0, 500);
   const email = String(payload?.email ?? "").trim().toLowerCase().slice(0, 255);
-  const language = ["it", "en", "pt"].includes(String(payload?.language))
+  const language = ["it", "en", "pt", "pl"].includes(String(payload?.language))
     ? String(payload.language)
     : "en";
   const consent = payload?.consent === true;

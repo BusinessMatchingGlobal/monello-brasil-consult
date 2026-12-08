@@ -90,7 +90,7 @@ Deno.serve(async (req) => {
       idempotencyKey: `newsletter-travel-desk-${sub.id}`,
       templateData: {
         firstName: sub.first_name ?? '',
-        language: ['it', 'en', 'pt'].includes(sub.language ?? '') ? sub.language : 'it',
+        language: ['it', 'en', 'pt', 'pl'].includes(sub.language ?? '') ? sub.language : 'it',
       },
     })
   } catch (e) {

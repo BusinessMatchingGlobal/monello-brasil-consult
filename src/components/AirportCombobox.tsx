@@ -88,7 +88,7 @@ export function AirportCombobox({
                       })
                       .join(" ")
                   : "";
-                const itemValue = `${a.code} ${a.name} ${a.city ?? ""} ${a.uf ?? ""} ${a.country ?? ""} ${childrenInfo}${display === "hr" ? ` ${formatLabel(a)}` : ""}`;
+                const itemValue = `${a.code} ${a.name} ${a.city ?? ""} ${a.uf ?? ""} ${a.country ?? ""} ${childrenInfo}${display === "hr" || display === "pl" ? ` ${formatLabel(a)}` : ""}`;
                 const region = airportRegionLabel(a, display);
                 return (
                   <CommandItem
@@ -105,7 +105,7 @@ export function AirportCombobox({
                       <span className="truncate">
                         <span className="font-medium">{formatLabel(a)}</span>{" "}
                         <span className="text-[10px] uppercase tracking-wide bg-primary/10 text-primary rounded px-1 py-0.5 ml-1">
-                          {display === "hr" ? "Područje" : "Area"}
+                          {display === "hr" ? "Područje" : display === "pl" ? "Obszar" : "Area"}
                         </span>{" "}
                         <span className="text-muted-foreground">({a.children?.join(", ")})</span>
                       </span>

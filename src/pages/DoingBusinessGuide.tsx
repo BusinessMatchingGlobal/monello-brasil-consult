@@ -7,8 +7,8 @@ import { ShareBlock } from "@/components/ShareBlock";
 import { useEffect } from "react";
 
 export function guideSchemaIdentity(display?: string | null) {
-  const url = SITE + (display === "hr" ? "/hr" : "") + "/guides/doing-business-in-brazil";
-  return { inLanguage: display === "hr" ? "hr-HR" : "en", url, mainEntityOfPage: url };
+  const url = SITE + (display === "hr" || display === "pl" ? `/${display}` : "") + "/guides/doing-business-in-brazil";
+  return { inLanguage: display === "hr" ? "hr-HR" : display === "pl" ? "pl-PL" : "en", url, mainEntityOfPage: url };
 }
 
 export default function DoingBusinessGuide() {

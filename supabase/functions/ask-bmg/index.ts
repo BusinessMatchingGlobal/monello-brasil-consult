@@ -21,6 +21,7 @@ const PER_VISITOR_DAILY_LIMIT = 20;
 const SITE_DAILY_LIMIT = 400;
 
 const DAILY_LIMIT_MSG: Record<string, string> = {
+  pl: "Dzisiejszy limit pytań został wyczerpany. Prosimy spróbować jutro lub napisać na info@businessmatching.global.",
   it: "Hai raggiunto il numero massimo di domande per oggi. Riprova domani o scrivici a info@businessmatching.global.",
   en: "You have reached today's question limit. Please try again tomorrow or write to info@businessmatching.global.",
   pt: "Você atingiu o limite de perguntas de hoje. Tente novamente amanhã ou escreva para info@businessmatching.global.",
@@ -35,12 +36,14 @@ const DOC_CHARS = 6000;
 const SYSTEM_PROMPT = `You are Ask BMG, the assistant of Business Matching Global (businessmatching.global), an independent business-intelligence firm covering Brazil–Europe trade. Answer ONLY from the provided BMG content. The BMG service catalogue (Our_Services) is part of that content: when the user asks what BMG does, which service fits their need, or about prices, describe the relevant services with their starting price and link https://businessmatching.global/Our_Services. Reply in the language the user writes in (any language). Cite the title and URL of every document you use. If the provided content does not cover the question, say clearly that BMG has not published on that point, do NOT answer from general knowledge, and point the user to the bespoke Ask Brazil / Ask Europe service at https://businessmatching.global/Our_Services. Never invent facts, numbers or services. Keep answers under 250 words.`;
 
 const TEMPORARY_LIMIT_MSG: Record<string, string> = {
+  pl: "Usługa jest chwilowo niedostępna. Prosimy spróbować ponownie za chwilę.",
   it: "Il servizio AI è temporaneamente occupato. Riprova tra qualche istante.",
   en: "The AI service is temporarily busy. Please try again in a moment.",
   pt: "O serviço de IA está temporariamente ocupado. Tente novamente em instantes.",
 };
 
 const TOO_LONG: Record<string, string> = {
+  pl: "Pytanie może mieć maksymalnie 500 znaków.",
   it: "La domanda è troppo lunga (massimo 500 caratteri).",
   en: "Your question is too long (500 characters maximum).",
   pt: "A pergunta é longa demais (máximo de 500 caracteres).",
@@ -53,15 +56,18 @@ function json(status: number, body: unknown) {
   });
 }
 
-function detectLanguage(text: string): string {
+function detectLanguage(text: string, fallback = "en"): string {
   const t = ` ${text.toLowerCase()} `;
   const it = [" il ", " che ", " sono ", " quali ", " come ", " perché ", " della ", " gli ", " cosa "];
   const pt = [" que ", " como ", " são ", " para ", " não ", " quais ", " porque ", " uma ", " dos "];
   const en = [" the ", " what ", " how ", " does ", " are ", " which ", " why ", " of ", " is "];
   const count = (arr: string[]) => arr.filter((w) => t.includes(w)).length;
   const scores: Array<[string, number]> = [["it", count(it)], ["pt", count(pt)], ["en", count(en)]];
+  if (fallback === "pl") {
+    scores.push(["pl", count([" jak ", " czy ", " co ", " jakie ", " jest ", " się ", " dla ", " przez "])]);
+  }
   scores.sort((a, b) => b[1] - a[1]);
-  return scores[0][1] > 0 ? scores[0][0] : "en";
+  return scores[0][1] > 0 ? scores[0][0] : fallback;
 }
 
 function docBlock(article: ArticleContent): string {
@@ -88,7 +94,7 @@ Deno.serve(async (req) => {
   }
 
   const question = String(payload?.question ?? "").trim();
-  const uiLanguage = ["it", "en", "pt"].includes(String(payload?.uiLanguage))
+  const uiLanguage = ["it", "en", "pt", "pl"].includes(String(payload?.uiLanguage))
     ? String(payload.uiLanguage)
     : "en";
   const rawHistory = Array.isArray(payload?.history) ? payload.history : [];
@@ -136,7 +142,7 @@ Deno.serve(async (req) => {
     return json(503, { error: "temporarily_unavailable", message: TEMPORARY_LIMIT_MSG[uiLanguage] ?? TEMPORARY_LIMIT_MSG.en });
   }
 
-  const language = detectLanguage(question);
+  const language = detectLanguage(question, uiLanguage === "pl" ? "pl" : "en");
 
   let documents: ArticleContent[] = [];
   try {
@@ -171,8 +177,11 @@ Deno.serve(async (req) => {
     ? picked.map(({ article }) => docBlock(article)).join("\n\n---\n\n")
     : "(No Business Matching Global document matches this question.)";
 
+  const systemPrompt = uiLanguage === "pl"
+    ? SYSTEM_PROMPT.replaceAll("https://businessmatching.global/Our_Services", "https://businessmatching.global/pl/Our_Services") + " If the question has no identifiable language, reply in Polish."
+    : SYSTEM_PROMPT;
   const messages = [
-    { role: "system", content: SYSTEM_PROMPT },
+    { role: "system", content: systemPrompt },
     ...history,
     {
       role: "user",

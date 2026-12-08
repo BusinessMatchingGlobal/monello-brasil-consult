@@ -18,7 +18,7 @@ export type RouteEntry = {
   /** Per-language full paths, when they don't follow the language-prefix convention. */
   urls?: Partial<Record<SiteLang, string>>;
   /** Explicit DE/ES/FR URLs for pages with their own localized slugs (joined to the main hreflang cluster). */
-  displayUrls?: Partial<Record<"de" | "es" | "fr" | "hr", string>>;
+  displayUrls?: Partial<Record<"de" | "es" | "fr" | "hr" | "pl", string>>;
 };
 
 /** Public, language-neutral routes. Article URLs are appended automatically. */
@@ -30,7 +30,7 @@ const STATIC_ROUTES: RouteEntry[] = [
   ...SERVICE_FAMILIES.map(family => ({ loc: family.paths.en, slugs: family.paths, changefreq: "monthly", priority: "0.8" })),
   { loc: "/How_we_work", changefreq: "monthly", priority: "0.9" },
   { loc: "/before-entrusting-brazil", slugs: { en: "/before-entrusting-brazil", it: "/before-entrusting-brazil" }, changefreq: "monthly", priority: "0.8", lastmod: "2026-11-03" },
-  { loc: FAQ_PATHS.en, urls: { en: FAQ_PATHS.en, it: FAQ_PATHS.it, pt: FAQ_PATHS.pt }, displayUrls: { de: FAQ_PATHS.de, es: FAQ_PATHS.es, fr: FAQ_PATHS.fr, hr: FAQ_PATHS.hr }, changefreq: "monthly", priority: "0.7", lastmod: "2026-11-27" },
+  { loc: FAQ_PATHS.en, urls: { en: FAQ_PATHS.en, it: FAQ_PATHS.it, pt: FAQ_PATHS.pt }, displayUrls: { de: FAQ_PATHS.de, es: FAQ_PATHS.es, fr: FAQ_PATHS.fr, hr: FAQ_PATHS.hr, pl: FAQ_PATHS.pl }, changefreq: "monthly", priority: "0.7", lastmod: "2026-11-27" },
   { loc: "/Transfer_the_method", changefreq: "monthly", priority: "0.8" },
 
   { loc: "/Partner_Program", changefreq: "monthly", priority: "0.8" },
@@ -93,7 +93,7 @@ export function routePath(lang: SiteLang, route: RouteEntry): string | null {
 }
 
 /** DE/ES/FR display languages and the catalogued pages they are published for. */
-export const DISPLAY_LANGS = ["de", "es", "fr", "hr"] as const;
+export const DISPLAY_LANGS = ["de", "es", "fr", "hr", "pl"] as const;
 export type DisplaySiteLang = (typeof DISPLAY_LANGS)[number];
 /** Italian pages (prefix-free) covered by the verified DE/ES/FR catalogue: Europe → Brazil offer. */
 export const DISPLAY_EU_PATHS = new Set(["/", "/About_us", "/Our_Services", "/How_we_work", "/Partner_Program", "/gia-in-brasile", "/riprendere-il-brasile", "/servizi/business-matching", "/ethics", "/Transfer_the_method", "/before-entrusting-brazil", "/BT", "/privacy", "/news", "/analysis", "/Embraer", "/aiJus", "/amapa", "/amaro", "/asuncion", "/bahia", "/ceuta", "/custo-brasil", "/economist", "/eudr", "/guides/doing-business-in-brazil", "/lima", "/lorenzetti", "/pharma", "/pix", "/rare", "/sace", "/sample-report", "/servizi/formazione", "/servizi/il-brasile-conviene", "/servizi/preparare-ingresso", "/servizi/presidiare-il-mercato", "/servizi/trovare-e-contattare", "/servizi/verificare", "/suja", "/unsubscribe"]);

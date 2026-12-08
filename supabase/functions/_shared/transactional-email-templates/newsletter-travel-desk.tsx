@@ -14,10 +14,20 @@ import type { TemplateEntry } from './registry.ts'
 
 interface Props {
   firstName?: string
-  language?: 'it' | 'en' | 'pt'
+  language?: 'it' | 'en' | 'pt' | 'pl'
 }
 
 const strings = {
+  pl: {
+    preview: 'Subskrypcja potwierdzona – podróże służbowe z BMG',
+    heading: 'Subskrypcja potwierdzona',
+    hi: (_name: string) => 'Dzień dobry,',
+    intro: 'dziękujemy za potwierdzenie. Państwa subskrypcja newslettera #CustoBrasil jest już aktywna.',
+    body: 'BMG pomaga również organizować podróże służbowe między Europą a Brazylią. Współpracujemy z licencjonowanym włoskim biurem podróży działającym od 2004 roku. Oferta obejmuje negocjowane taryfy lotnicze niedostępne w internecie, hotele, transfery i wsparcie podczas podróży w cenie usługi.',
+    body2: 'Jeśli planują Państwo wrześniowy wyjazd lub inną podróż służbową do Brazylii, zapraszamy do zapoznania się z ofertą.',
+    cta: 'Poznaj ofertę podróży służbowych',
+    signature: 'Business Matching Global',
+  },
   it: {
     preview: 'Iscrizione confermata — e un servizio in più per le vostre trasferte',
     heading: 'Iscrizione confermata',
@@ -59,6 +69,7 @@ const BT_URL = 'https://businessmatching.global/BT'
 
 const Email = ({ firstName = '', language = 'it' }: Props) => {
   const s = strings[language] ?? strings.it
+  const travelUrl = language === 'pl' ? 'https://businessmatching.global/pl/BT' : BT_URL
   return (
     <Html lang={language} dir="ltr">
       <Head />
@@ -71,10 +82,10 @@ const Email = ({ firstName = '', language = 'it' }: Props) => {
           <Hr style={hr} />
           <Text style={text}>{s.body}</Text>
           <Text style={text}>{s.body2}</Text>
-          <Button href={BT_URL} style={button}>
+          <Button href={travelUrl} style={button}>
             {s.cta}
           </Button>
-          <Text style={muted}>businessmatching.global/BT</Text>
+          <Text style={muted}>{travelUrl.replace('https://', '')}</Text>
           <Hr style={hr} />
           <Text style={muted}>{s.signature}</Text>
         </Container>
@@ -86,7 +97,9 @@ const Email = ({ firstName = '', language = 'it' }: Props) => {
 export const template = {
   component: Email,
   subject: (data: any) =>
-    data?.language === 'en'
+    data?.language === 'pl'
+      ? 'Subskrypcja potwierdzona – podróże służbowe do Brazylii z BMG'
+      : data?.language === 'en'
       ? 'Subscription confirmed — and our travel desk for Brazil'
       : data?.language === 'pt'
       ? 'Inscrição confirmada — e nosso travel desk para o Brasil'
